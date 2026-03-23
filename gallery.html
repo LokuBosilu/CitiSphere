@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere</title>
+        <link rel="icon" type="image/x-icon" href="../Web Dev CW/images/favicon.ico">
+        <link rel="stylesheet" href="css/global.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:wght@300;400;700&display=swap">
+        <style>
+            :root{
+            /*--- color palette ---*/
+                --c-bg: #f5f5f5;
+                --c-surface: #ffffff;
+                --c-primary: #2a7f8d;
+                --c-primary-d: #141414;
+                --c-primary-l: #a8d8b9;
+                --c-accent: #ffd166;
+                --c-accent-d: #ff7f50;
+                --c-accent-l: #f5f5f5;
+                --c-earth: #2b2b2b;
+                --c-sky: #4a90e2;
+                --c-danger: #ff7f50;
+                --c-mid: #a8d8b9;
+                --c-text: #141414;
+                --c-muted: #b7b9b7;
+                --c-border: #b7b9b7;
+            }
+
+            .gallery-grid{
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+                gap: 1.4rem;
+                margin-top: 1.8rem;
+            }
+
+            .thumb {
+                border-radius: 14px;
+                overflow: hidden;
+                background: var(--c-surface);
+                box-shadow: 0 2px 10px rgba(0,0,0,.07);
+                cursor: pointer;
+                position: relative;
+                border: 2px solid transparent;
+                outline: none;
+                /*--- CSS Transition for visuals; JS adds/removes .hovered class */
+                transition: transform .28s, box-shadow .28s, border-color .28s;
+            }
+
+            .thumb.hovered, .thumb:focus-visible {
+                transform: translateY(-6px) scale(1.02);
+                box-shadow: 0 16px 52px rgba(0,0,0,.15);
+                border-color: var(--c-primary);
+            }
+
+            .thumb img{
+                width: 100%;
+                height: 190px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .thumb-foot {
+                padding: .9rem 1rem 1rem;
+            
+            }
+
+            .thumb-foot h3{
+                font-size: .95rem;
+                color: var(--c-primary-d);
+                margin-bottom: .2rem;
+            }
+
+            .thumb-foot p{
+                font-size: .8rem;
+                color: var(--c-muted);
+                margin: 0;
+            }
+
+            .thumb-hint{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(to top, rgba(13, 25, 51, 0.781), transparent);
+                color: #fff;
+                font-size: .77rem;
+                text-align: center;
+                padding: .7rem;
+                opacity: 0;
+                transition: opacity .25s;
+            }
+
+            .thumb.hovered .thumb-hint, .thumb:focus-visible .thumb-hint{
+                opacity: 1;
+
+            }
+
+            /*--- model ---*/
+            .model-bg{
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 500;
+                background: rgba(8, 5, 20, 0.75);
+                backdrop-filter: blur(5px);
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+            }
+
+            .model-bg.open {
+                display: flex;
+                animation: fadein .22s ease;
+
+            }
+
+            @keyframes fadein{
+                from{opacity:0} to{opacity:1}
+            }
+
+            .model-box{
+                background: #fff;
+                border-radius: 20px;
+                max-width: 780px;
+                width: 100%;
+                max-height: 92vh;
+                overflow-y: auto;
+                position: relative;
+                animation: slideup .3s ease;
+            }
+
+            @keyframes slideup {
+                from{transform: translateY(36px);opacity: 0} to{transform: none;opacity:1}
+            }
+
+            .model-box img{
+                width: 100%;
+                max-height: 320px;
+                object-fit: cover;
+                border-radius: 20px 20px 0 0;
+
+            }
+
+            .model-body{
+                padding: 1.8rem 2rem 2rem;
+            }
+
+            .model-body h2{
+                color: var(--c-primary-d);
+                margin-bottom: .5rem;
+            }
+
+            .model-cat{
+                font-size: .72rem;
+                font-weight: 700;
+                letter-spacing: .1rem;
+                text-transform: uppercase;
+                color: var(--c-accent);
+                margin-bottom: .7rem;
+                display: block;
+            }
+
+            #model-desc{
+                font-size: .97rem;
+                line-height: 1.78;
+                color: #2a7f8d;
+                margin-bottom: 1.1rem;
+                transition: color .2s, font-family .2s;
+
+            }
+
+            #model-src{
+                font-size: .8rem;
+                color: #aaa;
+                font-style: italic;
+            }
+
+            .model-close{
+                position: absolute;
+                top: .9rem;
+                right: .9rem;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255,255,255,.9);
+                border: 2px solid var(--c-primary);
+                cursor: pointer;
+                display: flex;
+                color: var(--c-primary);
+                transition: background .2s, color .2s;
+                justify-content: center;
+                align-items: center;
+                font-size: 1rem;
+            }
+
+            .model-close:hover{
+                background: var(--c-primary);
+                color: #fff;
+            }
+
+            /*--- user customisation controls ---*/
+            .custom-panel{
+                background: var(--c-bg);
+                border: 1px solid var(--c-border);
+                border-radius: 12px;
+                padding: 1rem 1.2rem;
+                margin-top: 1.2rem;
+                
+            }
+
+            .custom-panel h4{
+                font-size: .76rem;
+                text-transform: uppercase;
+                letter-spacing: .1rem;
+                color: var(--c-muted);
+                margin-bottom: .7rem;
+            }
+
+            .ctrl-row{
+                display: flex;
+                flex-wrap: wrap;
+                gap: .5rem;
+                margin-bottom: .5rem;
+                align-items: center;
+            }
+
+            .ctrl-lbl{
+                font-size: .8rem;
+                color: var(--c-primary-d);
+                font-weight: 700;
+                min-width: 65px;
+            }
+
+            .cb{
+                padding: .28rem .7rem;
+                border: 1.5px solid var(--c-primary);
+                border-radius: 50px;
+                font-size: .78rem;
+                background: transparent;
+                color: var(--c-primary);
+                cursor: pointer;
+                transition: background .2s, color .2s;
+
+            }
+
+            .cb:hover, .cb.sel {
+                background: var(--c-primary);
+                color: #fff;
+            }
+
+        </style>
+
+    </head>
+    <body>
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html" class="active">Gallery</a></li>
+                        <li><a href="about us.html">About Us</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+
+                   </ul>
+
+                </nav>
+            </div>
+           
+            
+        </header>
+        <main>
+            <div class="sec-label">📸 Photo Gallery</div>
+            <h1 style="color: var(--c-primary-d);margin-bottom: .4rem;">Sustainable Cities in Focus</h1>
+            <p class="sec-sub">Visual Stories - Click any image to explore the full account. customise the reading experience inside each card.</p>
+            <div class="gallery-grid" id="gGrid" role="list" aria-label="Sustainable Cities action gallery"></div>   
+        </main>
+        <!-- Model -->
+        <div class="model-bg" id="model-bg" role="dialog" aria-model="true" aria-labelledby="modelTitle">
+            <div class="model-box" id="model-box">
+                <button class="model-close" id="model-close" aria-label="close">✕</button>
+                <img id="modelImg" src="" alt="">
+                <div class="model-body">
+                    <span class="model-cat" id="model-cat"></span>
+                    <h2 id="modelTitle"></h2>
+                    <p id="model-desc"></p>
+                    <p id="model-src"></p>
+                    <div class="custom-panel" aria-label="customise extended view">
+                        <h4>Customise This View</h4>
+                        <div class="ctrl-row">
+                            <span class="ctrl-lbl">Text</span>
+                            <button class="cb sel" data-c="#1a2e1e">Forest</button>
+                            <button class="cb" data-c="#003366">Ocean</button>
+                            <button class="cb" data-c="#7b2d00">Terra</button>
+                            <button class="cb" data-c="#444">Slate</button>
+                        </div>
+                        <div class="ctrl-row">
+                            <span class="ctrl-lbl">Font</span>
+                            <button class="cb sel" data-f="'DM Sans',sans-serif">sans</button>
+                            <button class="cb" data-f="'Cormorant Garamond',serif">Serif</button>
+                            <button class="cb" data-f="'Courier New',monospace">Mono</button>
+                            <button class="cb" data-f="Georgia,serif">Georgia</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-inner">
+                <div><div class="brand"> CitiSphere - SDG 11</div><p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Student 1 remplate; Home Page</p></div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="about us.html">About Us</a>
+                    <a href="Quiz.html">Quiz</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageEditor_ST1.html">📄 Page Editor</a>
+                    <a href="validation_ST1.html">✅ Validation</a>
+                    <a href="#" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>
+        </footer>
+
+        <script>
+            //--- Gallery Data ------------------------------------------
+            const items = [
+                { cat: "Technology & Innovation", title: "Smart Cities Revolution", 
+                    src: "../Web Dev CW/images/gallery/gal1.jpeg", 
+                    alt: "Singapore Smart Nation (2023)", 
+                    desc: "Smart city technologies are revolutionizing urban management through interconnected systems that collect and analyze real-time data. Singapore's Smart Nation initiative integrates sensors across the city to monitor everything from traffic flow to air quality, enabling predictive maintenance and resource optimization. The city-state has reduced traffic congestion by 15% through intelligent traffic management and cut energy consumption in public housing by 20% using smart meters and automated systems.",
+                    src2: "Data: Singapore Smart Nation Initiative (2023)." },
+                { cat: "Transportation", title: "Transportation", 
+                    src: "../Web Dev CW/images/gallery/gal2.jpg", 
+                    alt: "Public Transit Networks", 
+                    desc: "Public transportation is the foundation of sustainable urban mobility, offering an efficient, equitable alternative to private vehicles. Curitiba, Brazil pioneered the Bus Rapid Transit (BRT) system in the 1970s, now serving 2.3 million daily passengers at costs 90% lower than metro systems. The city's integrated transport network carries 75% of commuters, reducing car use and cutting emissions by approximately 27 million tons annually.",
+                    src2: "ITDP Global BRT Database (2023)" },
+                { cat: "Environment", title: "Environment",
+                    src: "../Web Dev CW/images/gallery/gal3.jpg",
+                    desc: "Urban green spaces are critical infrastructure for livable, sustainable cities. Singapore's Gardens by the Bay exemplifies innovative urban greening—the 101-hectare development features vertical gardens, rainwater harvesting, and solar-powered 'supertrees' that reduce ambient temperatures by 3-5°C in surrounding areas. The city-state maintains green cover on 47% of its land area despite high population density, contributing to better air quality and resident wellbeing.",
+                    src2: "Singapore National Parks Board (2023)." },
+                { cat: "Inclusive Communities", title: "Affordable Housing Solutions",
+                    src: "../Web Dev CW/images/gallery/gal4.jpg",
+                    desc: "Housing affordability is fundamental to inclusive cities. Globally, 1.6 billion people lack adequate housing, with urban housing costs consuming over 50% of income for low-wage workers in major cities. Vienna's social housing model, developed over a century, houses 60% of residents in quality, below-market housing through public investment and limited-profit cooperatives. Rents average €7 per square meter monthly—less than half market rates—preventing gentrification while maintaining socioeconomic diversity.", 
+                    src2: "UN-Habitat World Cities Report (2022)." },
+                { cat: "Future-Proofing Cities", title: "Climate Resilience Planning",
+                    src: "../Web Dev CW/images/gallery/gal5.jpg",
+                    desc: "Climate change intensifies urban hazards including flooding, heat waves, storms, and droughts. Rotterdam, Netherlands faces existential flood risk as 90% of the city sits below sea level. Their 'Room for the River' program created water plazas—public spaces that store stormwater during floods and provide recreation when dry. The Benthemplein water plaza holds 1.7 million liters while serving as a basketball court and event space, demonstrating dual-use climate infrastructure.",
+                    src2: "City of Rotterdam Climate Adaptation Strategy (2023)." },
+                { cat: "Zero Waste Cities", title: "Circular Economy Districts",
+                    src: "../Web Dev CW/images/gallery/gal6.jpg",
+                    desc: "Circular economy principles redesign urban systems to eliminate waste, keeping materials and products in use through repair, reuse, and recycling. Amsterdam's Buiksloterham neighborhood is a living laboratory for circular urbanism—buildings use recycled materials, residents share tools through lending libraries, repair cafes fix electronics and clothing, and 65% of materials stay in productive use rather than going to landfills.",
+                    src2: "Ellen MacArthur Foundation - Circular Cities (2023)." },
+                { cat: "Walkable Communities", title: "Pedestrian-Friendly Cities",
+                    src: "../Web Dev CW/images/gallery/gal7.jpg",
+                    desc: "Pedestrian-friendly urban design prioritizes walking as a primary mode of transport, creating healthier and more socially connected communities. Barcelona's 'superblocks' program transforms nine-block areas into car-free zones, reducing traffic by 58% and increasing pedestrian space by 300%. These interventions cut air pollution by 25% while creating vibrant public spaces for markets, play areas, and community events.",
+                    src2: "Barcelona Superblocks Program (2023)." },
+                { cat: "Urban Water Justice", title: " Equitable Access to Water",
+                    src: "../Web Dev CW/images/gallery/gal8.jpg",
+                    desc: "Access to safe water and sanitation remains a critical urban challenge, with 785 million people globally lacking basic drinking water services. In rapidly growing cities, informal settlements often have no water connections, forcing residents to buy water from vendors at prices 10-50 times higher than piped supply. Nairobi's Kibera, Africa's largest slum, has just 10 public toilets for 100,000 residents, creating severe health and dignity crises.",
+                    src2: "UN-Water Global Report (2023)." }
+            ];
+
+            
+
+            //--- building thumbnail cards --------------------------------
+            const grid = document.getElementById('gGrid');
+            items.forEach(it => {
+                const card = document.createElement('article');
+                card.className = 'thumb';
+                card.tabIndex = 0;
+                card.setAttribute('role', 'listitem');
+                card.setAttribute('aria-label', it.title + '. press Enter to expand');
+                card.innerHTML = `<img src="${it.src}" alt="${it.alt}" loading="lazy">
+                    <div class="thumb-foot"><h3>${it.title}</h3><p>${it.cat}</p></div>
+                    <div class="thumb-hint" aria-hidden="true">Click to expand ↗</div>`;
+                
+                //hover via JS event listeners (not CSS :hover alone per spec)
+                card.addEventListener('mouseenter', () => card.classList.add('hovered'));
+                card.addEventListener('mouseleave', () => card.classList.remove('hovered'));
+                card.addEventListener('click', () => openModel(it));
+                card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault(); openModel(it); } });
+                grid.appendChild(card);
+            });
+
+            //--- Model Logic -----------------------------------------------
+            const bg = document.getElementById('model-bg');
+            const mImg = document.getElementById('modelImg');
+            const mCat = document.getElementById('model-cat');
+            const mTitle = document.getElementById('modelTitle');
+            const mDesc = document.getElementById('model-desc');
+            const mSrc = document.getElementById('model-src');
+            const mClose = document.getElementById('model-close');
+            let lastFocus;
+
+            function openModel(it) {
+                lastFocus = document.activeElement;
+                mImg.src = it.src;
+                mImg.alt = it.alt;
+                mCat.textContent = it.cat;
+                mTitle.textContent = it.title;
+                mDesc.textContent = it.desc;
+                mSrc.textContent = it.src2;
+
+                // reset customisations
+                mDesc.style.color = '#1a2e1e';
+                mDesc.style.fontFamily = "'DM Sans',sans-serif";
+                document.querySelectorAll('[data-c]').forEach(b => {b.classList.toggle('sel', b.dataset.c==='#1a2e1e');
+                    b.setAttribute('aria-pressed', b.dataset.c==='#1a2e1e'); });
+                document.querySelectorAll('[data-f]').forEach(b => {const d=b.dataset.f==="'DM Sans',sans-serif"; 
+                    b.classList.toggle('sel',d);
+                    b.setAttribute('aria-pressed', d); });
+                bg.classList.add('open');
+                bg.style.display='flex';
+                mClose.focus();
+            }
+
+            function closeModel(){
+                bg.classList.remove('open');
+                bg.style.display='none';
+                if(lastFocus) lastFocus.focus();
+            }
+
+            mClose.addEventListener('click', closeModel);
+            bg.addEventListener('click', e => { if(e.target===bg) closeModel(); });
+            document.addEventListener('keydown', e => {if(e.key==='Escape' && bg.classList.contains('open')) closeModel(); });
+
+            //--- uder customisation --------------------------------------
+            document.querySelectorAll('[data-c]').forEach(b => {
+                b.addEventListener('click', () => {
+                    mDesc.style.color = b.dataset.c;
+                    document.querySelectorAll('[data-c]').forEach(x => {x.classList.remove('sel'); 
+                    x.setAttribute('aria-pressed', 'false'); }); 
+                    b.classList.add('sel');
+                    b.setAttribute('aria-pressed', 'true');
+                });
+            });
+
+            document.querySelectorAll('[data-f]').forEach(b => {
+                b.addEventListener('click', () => {
+                    mDesc.style.fontFamily = b.dataset.f;
+                    document.querySelectorAll('[data-f]').forEach(x => { x.classList.remove('sel'); 
+                    x.setAttribute('aria-pressed', 'false'); });
+                    b.classList.add('sel');
+                    b.setAttribute('aria-pressed', 'true');
+                });
+            });
+        
+        </script>
+
+        
+
+        
+        
+    </body>
+</html>
