@@ -1,0 +1,54 @@
+/* Set canva image as the background */
+body {
+    margin: 0;
+    height: 100vh; /* Takes up 100% of the screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../images/splashSC.jpg'); 
+    background-size: cover; /* Makes sure the image fills the screen */
+    background-position: center;
+}
+
+/* Add a dark translucent box over the image */
+.splash-container {
+    background: rgba(0, 0, 0, 0.7); 
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 600px;
+}
+
+/* spinning circle */
+.loader {
+    border: 5px solid rgba(255, 255, 255, 0.3); 
+    border-top: 5px solid #2a7f8d; 
+    border-radius: 50%; /* Makes it a circle */
+    width: 40px;
+    height: 40px;
+    margin: 20px auto;
+    animation: spin 1s linear infinite; /* Calls the spin animation */
+}
+
+/* Skip button */
+#skipBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #2a7f8d; 
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px; /* Slightly rounded corners */
+}
+
+/*  Skip button hover effect */
+#skipBtn:hover {
+    background-color: #141414; 
+}
+
+/* The actual spinning animation */
+@keyframes spin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

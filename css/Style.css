@@ -1,0 +1,416 @@
+/* ================================================================
+   GLOBAL CSS — CitiSphere | SDG 11: Sustainable cities and communities
+   Team: G8 |  Module: 4COSC011W  |  2025–26
+   Maintained by: Student 1
+   ⚠ DO NOT add page-specific styles here.
+   ⚠ DO NOT modify nav, header, footer, or card base styles.
+   ================================================================ */
+
+/*==== custom propoerties ====*/
+/* Stores reusable colour and spacing values for the whole site */
+:root{
+  /*--- color palette ---*/
+  --c-bg: #f5f5f5;
+  --c-surface: #ffffff;
+  --c-primary: #2a7f8d;
+  --c-primary-d: #141414;
+  --c-primary-l: #a8d8b9;
+  --c-accent: #ffd166;
+  --c-accent-d: #ff7f50;
+  --c-accent-l: #f5f5f5;
+  --c-earth: #2b2b2b;
+  --c-sky: #4a90e2;
+  --c-danger: #ff7f50;
+  --c-mid: #a8d8b9;
+  --c-text: #141414;
+  --c-muted: #b7b9b7;
+  --c-border: #b7b9b7;
+
+  
+}
+
+
+/* Removes default browser spacing and sizing inconsistencies */
+*, *::before, *::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background: #f5f5f5;
+    font-family: arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+   
+}
+
+/* Enables smooth scrolling and sets the base font size */
+html{
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+/* Stops images from overflowing their containers */
+img{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+a{
+  color: var(--c-primary);
+  text-decoration: none;
+  transition: color .28s ease;
+}
+
+a:hover{
+  color: var(--c-accent-d);
+  text-decoration: underline;
+}
+
+/* Adds consistent indentation to all lists */
+ul, ol{
+  padding-left: 1.4rem;
+}
+
+li{
+  padding-bottom: .3rem;
+}
+
+/*----- typography -----*/
+h1, h2, h3, h4, h5, h6{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: black;
+  line-height: 1.5;
+}
+
+h1{
+  font-size: clamp(2rem,5vw,3.4rem);
+  font-weight: 700;
+}
+h2{
+  font-size: lamp(1.5rem,3.5vw,2.4rem);
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+h3{
+  font-size: clamp(1.1rem,2.5vw,1.6rem);
+  font-weight: 600;
+  margin-bottom: .4rem
+}
+h4{
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+p{
+  margin-bottom: 1rem;
+}
+
+header{
+  background: #2a7f8d;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 20px rgba(0,0,0,.1);
+}
+
+/* Aligns the logo and nav links on the same row */
+.nav-top{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1rem;
+}
+
+/* Aligns the logo icon and site name side by side */
+.logo{
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-decoration: none;
+  color: #fff;
+}
+
+.logo:hover{
+  text-decoration: none;
+  opacity: 0.9;
+
+}
+
+.logo-mark{
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.logo-name  {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #fff;
+}
+
+.logo-name small{
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: .62rem;
+  letter-spacing: .12rem;
+  text-transform: uppercase;
+  color: var(--c-mid);
+  font-weight: 400;
+}
+
+/*---nav---*/
+nav ul{
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: .15rem;
+  padding-left: 20px;
+}
+
+nav ul li a{
+  display: inline-block;
+  padding: .38rem .82rem;
+  color: white;
+  font-size: .83rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowarp;
+}
+
+nav ul li a:hover{
+  color: #fff;
+  text-decoration: none;
+  background: rgba(168, 216, 185, 0.2);
+}
+
+nav ul li a.active{
+  text-decoration: none;
+  font-weight: 600;
+  color: #141414;
+  box-shadow: 0 2px 8px rgba(42, 127, 141, 0.3);
+  background: #ffd166;
+}
+
+nav ul li a.active:hover{
+  color: white;
+  background: #0057d9;
+}
+/*----- main -----*/
+/* Centres the page content and limits its maximum width */
+main{
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+/*----- footer -----*/
+/* Styles the dark footer bar at the bottom of every page */
+footer{
+  background-color: #141414;
+  color: #f5f5f5;
+  margin-top: auto;
+}
+
+/* Spreads the footer columns evenly across the bar */
+.footer-inner{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-brand{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  color: white;
+  margin-bottom: .3rem;
+}
+
+.footer-nav{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+.footer-nav a{
+  color: #a8d8b9;
+  font-size: .85rem;
+  transition: .28s ease;
+}
+
+.footer-nav a:hover{
+  background-color: var(--c-sky);
+  color: #ffd166;
+  text-decoration: none;
+  border-radius: 4px;
+
+}
+
+.footer-meta a{
+  color: var(--c-sky);
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .9rem;
+}
+
+.footer-meta a.small{
+  color: var(--c-mid);
+  font-size: .8rem;
+}
+
+/* Styles the copyright strip at the very bottom */
+.footer-bottom{
+  border-top: 1px solid var(--c-primary-d);
+  text-align: center;
+  overflow: hidden;
+  padding: 1rem 1.5rem;
+  font-size: .75rem;
+  color: #b7b9b7;
+}
+
+/*---- button ----*/
+/* Shared size and shape applied to all button types */
+.btn{
+  display: inline-block;
+  padding: .62rem 1.4rem;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: .92rem;
+  transition: background 0 2px 10px rgba(0,0,0,.07), transform 0 2px 10px rgba(0,0,0,.07);
+}
+
+.btn:hover{
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn-primary{
+  background: var(--c-primary);
+  color: #fff;
+
+}
+
+.btn-primary:hover{
+  background: var(--c-primary-d);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+
+.btn-accent{
+  background: var(--c-accent);
+  color: var(--c-primary-d);
+}
+
+.btn-accent:hover{
+  background: var(--c-primary-d);
+  color: #fff;
+}
+
+.btn-outline{
+  background: transparent;
+  border: 2px solid var(--c-primary);
+  color: var(--c-primary);
+}
+
+.btn-outline:hover{
+  background: var(--c-primary);
+  color: #fff;
+}
+
+.btn-ghost{
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.4, green, blue, alpha);
+}
+
+.btn-ghost:hover{
+  color: #fff;
+  background: rgba(255,255,255,.28);
+}
+
+
+/*---- section utilities ----*/
+/* Small pill badge that labels each section */
+.sec-label{
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--c-primary);
+  border-radius: 50px;
+  background: rgba(30,86,49,.1);
+  padding: .28rem .9rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .7rem;
+}
+
+/* Large serif heading at the top of each section */
+.sec-title{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--c-primary-d);
+  font-size: clamp(1.5rem,3.5vw,2.2rem);
+  margin-bottom: .3rem;
+}
+
+/* Muted supporting text beneath the section heading */
+.sec-sub{
+  color: var(--c-muted);
+  font-size: .97rem;
+  margin-bottom: 2rem;
+}
+
+/*----- responsive -----*/
+@media (max-width: 768px){
+  .header-inner{
+    flex-direction: column;
+    height: auto;
+    padding: .7rem 1rem;
+    gap: .4rem;
+  }
+
+  nav ul{
+    justify-content: center;
+  }
+
+  .footer-inner{
+    flex-direction: column;
+  }
+}
+
