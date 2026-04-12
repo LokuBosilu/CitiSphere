@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere - Feedback</title>
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+        
+
+        <style>
+        /* ================================================
+           FEEDBACK PAGE — Embedded CSS
+           Student 3 | feedback.html
+           Page-specific styles only — do not edit global.css
+           ================================================ */
+
+        /* 1. Page background */
+        body {
+            background-color: #f0f9f5;
+        }
+
+        /* 2. Hero banner */
+        .feedback-hero {
+            background: linear-gradient(135deg, #1a5c67 0%, #2a7f8d 50%, #1e6b4a 100%);
+            border-radius: 20px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeDown 0.7s ease both;
+        }
+
+        .feedback-hero h1 {
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+        }
+
+        .feedback-hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .feedback-hero .sec-label {
+            background: rgba(255, 209, 102, 0.2);
+            color: #ffd166;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        /* 3. Section titles */
+        .section-heading {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: #1a5c67;
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-sub {
+            color: #5a7060;
+            font-size: 0.93rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 4. Divider between sections */
+        .section-divider {
+            border: none;
+            border-top: 2px solid #d4eee3;
+            margin: 3rem 0;
+        }
+
+        /* ── SECTION 1: PROGRAMME CARDS ── */
+
+        /* 5. Filter bar with dropdown */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-bar label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #2a7f8d;
+        }
+
+        .filter-dropdown {
+            padding: 0.45rem 1rem;
+            border: 2px solid #a8d8b9;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #141414;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-dropdown:focus,
+        .filter-dropdown:hover {
+            border-color: #2a7f8d;
+        }
+
+        /* ──────────────────────────────────────────────────
+           6. IFRAME — Scrollable programme cards container
+           ──────────────────────────────────────────────────
+           WHY AN IFRAME?
+           An <iframe> (via srcdoc) embeds the four card tiles
+           as an independent HTML document inline in this file.
+           It owns its own DOM and scroll context, so only the
+           cards region scrolls horizontally — the rest of the
+           page stays completely still.
+
+           HOW SCROLLING WORKS:
+           - The iframe has a fixed height tall enough to show
+             every part of each card including the CTA buttons.
+           - Inside srcdoc the cards sit in a flex row wider
+             than the iframe viewport, triggering a horizontal
+             scrollbar *inside* the iframe only.
+
+           HEIGHT CALCULATION (why 480px):
+             Card image               170px
+             Body padding top          19px
+             Tag badge                 22px
+             Heading                   24px
+             Paragraph (~3 lines)      60px
+             CTA button                34px
+             Body padding bottom       19px
+             srcdoc outer padding      35px
+             Horizontal scrollbar      10px
+             Safety margin             87px
+             ─────────────────────────────
+             Total                    480px
+           ────────────────────────────────────────────────── */
+        .programmes-iframe {
+            width: 100%;          /* fill the full section width        */
+            height: 480px;        /* tall enough to show CTA buttons +
+                                     scrollbar without clipping content  */
+            border: none;         /* remove default iframe border        */
+            border-radius: 18px;  /* rounded corners matching card style */
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.10);
+            display: block;       /* remove inline baseline whitespace   */
+            background: #f0f9f5;  /* match body bg; prevents white flash */
+        }
+
+        /* 7. Each programme card */
+        .prog-card {
+            min-width: 270px;
+            max-width: 270px;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #d4eee3;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.10);
+            overflow: hidden;
+            scroll-snap-align: start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .prog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(42, 127, 141, 0.2);
+        }
+
+        /* 8. Card image */
+        .prog-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 9. Card content area */
+        .prog-card-body {
+            padding: 1.2rem;
+        }
+
+        .prog-card-body h3 {
+            color: #1a5c67;
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .prog-card-body p {
+            color: #5a7060;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            margin-bottom: 1rem;
+        }
+
+        /* 10. Card tag badge */
+        .prog-tag {
+            display: inline-block;
+            background: #f0f9f5;
+            color: #1e6b4a;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.18rem 0.6rem;
+            border-radius: 50px;
+            border: 1px solid #a8d8b9;
+            margin-bottom: 0.7rem;
+        }
+
+        /* 11. Card button */
+        .prog-btn {
+            display: inline-block;
+            padding: 0.45rem 1.1rem;
+            background: #2a7f8d;
+            color: #ffffff;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        .prog-btn:hover {
+            background: #1a5c67;
+            color: #ffffff;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        /* ── SECTION 2: RATINGS & REVIEWS ── */
+
+        /* 12. Overall rating box */
+        .rating-summary {
+            background: linear-gradient(135deg, #1a5c67, #2a7f8d);
+            border-radius: 18px;
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            flex-wrap: wrap;
+        }
+
+        .rating-score {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ffd166;
+            line-height: 1;
+        }
+
+        .rating-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .rating-stars {
+            font-size: 1.4rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 13. Reviews grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 14. Individual review card */
+        .review-card {
+            background: #ffffff;
+            border: 1px solid #d4eee3;
+            border-radius: 16px;
+            padding: 1.4rem;
+            box-shadow: 0 2px 12px rgba(42, 127, 141, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(42, 127, 141, 0.15);
+        }
+
+        .review-card h4 {
+            color: #1a5c67;
+            font-size: 0.98rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .review-card p {
+            color: #5a7060;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-card .see-more {
+            color: #2a7f8d;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .review-card .see-more:hover {
+            text-decoration: underline;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #f0f9f5;
+        }
+
+        .review-author {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2a7f8d;
+        }
+
+        .review-date {
+            font-size: 0.73rem;
+            color: #b7b9b7;
+        }
+
+        .review-rating {
+            display: inline-block;
+            background: #ffd166;
+            color: #141414;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.18rem 0.6rem;
+            border-radius: 50px;
+            margin-bottom: 0.6rem;
+        }
+
+        /* ── SECTION 3: FEEDBACK FORM ── */
+
+        /* 15. Form wrapper */
+        .feedback-form-wrap {
+            background: #ffffff;
+            border: 1px solid #d4eee3;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(42, 127, 141, 0.08);
+        }
+
+        /* 16. Fieldset styling */
+        fieldset {
+            border: 2px solid #d4eee3;
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        legend {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a5c67;
+            padding: 0 0.6rem;
+            background: #ffffff;
+        }
+
+        /* 17. Form rows */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        /* 18. Labels */
+        .form-group label {
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #1a5c67;
+        }
+
+        /* 19. Inputs */
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.6rem 0.9rem;
+            border: 2px solid #d4eee3;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: #141414;
+            background: #f9fefe;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #2a7f8d;
+            box-shadow: 0 0 0 3px rgba(42, 127, 141, 0.12);
+            background: #ffffff;
+        }
+
+        /* Error highlight */
+        .form-group input.error,
+        .form-group textarea.error,
+        .form-group select.error {
+            border-color: #ff7f50;
+            box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.12);
+        }
+
+        /* 20. Error message text */
+        .error-msg {
+            color: #ff7f50;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: none;
+            margin-top: 0.2rem;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* 21. Character counter */
+        .char-counter {
+            font-size: 0.75rem;
+            color: #b7b9b7;
+            text-align: right;
+            margin-top: 0.2rem;
+        }
+
+        .char-counter.warning {
+            color: #ff7f50;
+            font-weight: 700;
+        }
+
+        /* 22. Submit button */
+        .submit-btn {
+            display: inline-block;
+            padding: 0.75rem 2.5rem;
+            background: #2a7f8d;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: #1a5c67;
+            transform: translateY(-2px);
+        }
+
+        /* 23. Success confirmation message */
+        .confirm-msg {
+            display: none;
+            background: #f0f9f5;
+            border: 2px solid #a8d8b9;
+            border-radius: 14px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .confirm-msg.show {
+            display: block;
+        }
+
+        .confirm-msg h3 {
+            color: #1a5c67;
+            margin-bottom: 0.3rem;
+        }
+
+        .confirm-msg p {
+            color: #5a7060;
+            font-size: 0.88rem;
+            margin: 0;
+        }
+
+        /* 24. Page load animation */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 25. Responsive */
+        @media (max-width: 768px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .rating-summary {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+
+        <!-- ========================================
+             HEADER — shared template, do not change
+             ======================================== -->
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Simulator</a></li>
+                        <li><a href="feedback.html" class="active">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ========================================
+             MAIN — Feedback page content
+             ======================================== -->
+        <main>
+
+            <!-- HERO BANNER -->
+            <section class="feedback-hero">
+                <div class="sec-label">🚌 Sustainable Transport & Planning</div>
+                <h1>Programmes & Feedback</h1>
+                <p>Explore sustainable transport initiatives in your city and share your thoughts to help build better communities.</p>
+            </section>
+
+            <!-- ══════════════════════════════════════
+                 SECTION 1 — PROGRAMME CARDS
+                 ══════════════════════════════════════ -->
+            <section aria-labelledby="prog-heading">
+
+                <h2 class="section-heading" id="prog-heading">🗂️ Transport Programmes</h2>
+                <p class="section-sub">Browse SDG 11 transport initiatives. Scroll to explore all programmes.</p>
+
+                <!-- Filter dropdown -->
+                <div class="filter-bar">
+                    <label for="sort-filter">Sort by:</label>
+                    <select class="filter-dropdown" id="sort-filter" aria-label="Sort programmes">
+                        <option>Most Popular</option>
+                        <option>Student Friendly</option>
+                        <option>Nearest</option>
+                        <option>Latest</option>
+                    </select>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════════
+                     IFRAME — Scrollable programme / opportunity cards
+                     ═══════════════════════════════════════════════════
+                     src="programme-cards.html" loads the four transport
+                     programme cards from a separate HTML file into this
+                     iframe. The iframe creates an isolated scroll context:
+                     only the cards region scrolls horizontally — the rest
+                     of feedback.html stays completely still.
+
+                     The card content and its styles live in
+                     programme-cards.html (same folder as this file).
+
+                     HOW SCROLLING WORKS:
+                     - .programmes-iframe (CSS above) fixes the height so
+                       all card content including CTA buttons is visible.
+                     - Inside programme-cards.html the cards sit in a flex
+                       row wider than the iframe viewport, which triggers a
+                       horizontal scrollbar inside the iframe only.
+                     - scroll-snap-type: x mandatory snaps the scroll
+                       position cleanly to each card's left edge.
+
+                     title / aria-label — required for screen readers
+                     (WCAG 2.1 § 4.1.2). No scrolling or frameborder
+                     attributes are used — both are obsolete and handled
+                     by CSS (overflow and border: none respectively).
+                     ═══════════════════════════════════════════════════ -->
+                <iframe src="programme-cards.html"
+                        class="programmes-iframe"
+                        title="Transport Programmes"
+                        aria-label="Scrollable transport programme cards">
+                </iframe><!-- /programmes-iframe -->
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- ══════════════════════════════════════
+                 SECTION 2 — RATINGS & REVIEWS
+                 ══════════════════════════════════════ -->
+            <section aria-labelledby="reviews-heading">
+
+                <h2 class="section-heading" id="reviews-heading">⭐ Ratings & Reviews</h2>
+                <p class="section-sub">See what participants say about these transport programmes.</p>
+
+                <!-- Overall rating summary -->
+                <div class="rating-summary" role="region" aria-label="Overall rating summary">
+                    <div>
+                        <div class="rating-score">8.7</div>
+                    </div>
+                    <div>
+                        <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+                        <div class="rating-label">Excellent</div>
+                        <div class="rating-count">Based on 214 verified reviews</div>
+                    </div>
+                </div>
+
+                <!-- 3 review cards -->
+                <div class="reviews-grid">
+
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <span class="review-rating">9.2 / 10</span>
+                        <h3>Transformed My Daily Commute</h3>
+                        <p>The new bus routes have made getting to university so much easier. Clean, on time, and affordable for students...</p>
+                        <a href="#" class="see-more">See more</a>
+                        <div class="review-meta">
+                            <span class="review-author">Amal Fernando</span>
+                            <span class="review-date">12 Jan 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <span class="review-rating">8.5 / 10</span>
+                        <h3>Cycling Lanes Made Me Feel Safe</h3>
+                        <p>As a regular cyclist, the new protected lanes have been a game changer. I feel confident riding through the city now...</p>
+                        <a href="#" class="see-more">See more</a>
+                        <div class="review-meta">
+                            <span class="review-author">Priya Mendis</span>
+                            <span class="review-date">03 Feb 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <span class="review-rating">8.4 / 10</span>
+                        <h3>Electric Rail is the Future</h3>
+                        <p>Took the new electric metro for the first time last week. Quiet, fast, and eco-friendly. This is what cities need...</p>
+                        <a href="#" class="see-more">See more</a>
+                        <div class="review-meta">
+                            <span class="review-author">Kasun Perera</span>
+                            <span class="review-date">18 Feb 2026</span>
+                        </div>
+                    </div>
+
+                </div><!-- /reviews-grid -->
+
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- ══════════════════════════════════════
+                 SECTION 3 — FEEDBACK FORM
+                 ══════════════════════════════════════ -->
+            <section aria-labelledby="form-heading">
+
+                <h2 class="section-heading" id="form-heading">📝 Share Your Feedback</h2>
+                <p class="section-sub">Tell us about your experience with sustainable transport in your city.</p>
+
+                <div class="feedback-form-wrap">
+                    <form id="feedbackForm" novalidate>
+
+                        <!-- FIELDSET 1: Personal Details -->
+                        <fieldset>
+                            <legend>👤 Personal Details</legend>
+
+                            <div class="form-row">
+
+                                <!-- Full Name -->
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text"
+                                           id="fullName"
+                                           name="fullName"
+                                           placeholder="e.g. Tashandi Nawanajana"
+                                           required>
+                                    <span class="error-msg" id="nameError">Please enter your full name.</span>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email"
+                                           id="email"
+                                           name="email"
+                                           placeholder="e.g. tashandi@email.com"
+                                           required>
+                                    <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                                </div>
+
+                                <!-- Telephone -->
+                                <div class="form-group">
+                                    <label for="phone">Telephone Number *</label>
+                                    <input type="tel"
+                                           id="phone"
+                                           name="phone"
+                                           placeholder="e.g. +44 7700 900000"
+                                           required>
+                                    <span class="error-msg" id="phoneError">Please enter your telephone number.</span>
+                                </div>
+
+                                <!-- Date -->
+                                <div class="form-group">
+                                    <label for="visitDate">Date of Experience *</label>
+                                    <input type="date"
+                                           id="visitDate"
+                                           name="visitDate"
+                                           required>
+                                    <span class="error-msg" id="dateError">Please select a date.</span>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="form-group full">
+                                    <label for="address">Address</label>
+                                    <textarea id="address"
+                                              name="address"
+                                              rows="2"
+                                              placeholder="Your city or area"></textarea>
+                                </div>
+
+                            </div>
+                        </fieldset>
+
+                        <!-- FIELDSET 2: Feedback Details -->
+                        <fieldset>
+                            <legend>💬 Feedback Details</legend>
+
+                            <div class="form-row">
+
+                                <!-- Programme dropdown -->
+                                <div class="form-group">
+                                    <label for="programme">Programme *</label>
+                                    <select id="programme" name="programme" required>
+                                        <option value="">-- Select a programme --</option>
+                                        <option value="bus">City Bus Network</option>
+                                        <option value="cycling">Urban Cycling Initiative</option>
+                                        <option value="walking">Walkable Streets Project</option>
+                                        <option value="rail">Electric Rail Expansion</option>
+                                        <option value="air">Air Mobility Programme</option>
+                                    </select>
+                                    <span class="error-msg" id="progError">Please select a programme.</span>
+                                </div>
+
+                                <!-- Datetime local -->
+                                <div class="form-group">
+                                    <label for="submitTime">Preferred Contact Time</label>
+                                    <input type="datetime-local"
+                                           id="submitTime"
+                                           name="submitTime">
+                                </div>
+
+                                <!-- Message textarea with character counter -->
+                                <div class="form-group full">
+                                    <label for="message">Your Comment / Message *</label>
+                                    <textarea id="message"
+                                              name="message"
+                                              rows="5"
+                                              maxlength="300"
+                                              placeholder="Share your thoughts about sustainable transport in your city..."
+                                              required></textarea>
+                                    <div class="char-counter" id="charCounter">300 characters remaining</div>
+                                    <span class="error-msg" id="msgError">Please write your comment (minimum 10 characters).</span>
+                                </div>
+
+                            </div>
+                        </fieldset>
+
+                        <!-- Submit button -->
+                        <button type="submit" class="submit-btn">
+                            🚀 Submit Feedback
+                        </button>
+
+                        <!-- Success confirmation message -->
+                        <div class="confirm-msg" id="confirmMsg" role="alert">
+                            <h3>✅ Thank you for your feedback!</h3>
+                            <p>Your response has been recorded. Together we are building more sustainable cities!</p>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ========================================
+             FOOTER — Student 3 links
+             ======================================== -->
+        <footer>
+            <div class="footer-inner">
+                <div>
+                    <div class="brand">CitiSphere - SDG 11</div>
+                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">
+                        Sakuni w2181724; Feedback Page
+                    </p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">Home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageEditor_ST3.html">📄 Page Editor</a>
+                    <a href="validation_ST3.html">✅ Validation</a>
+                    <a href="pageEditor_ST3.html#feedback" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 CitiSphere . IIT . COSC011W</div>
+        </footer>
+
+        <!-- ========================================
+             JAVASCRIPT — Form interactivity
+             ======================================== -->
+        <script>
+
+            /* ── 1. LIVE CHARACTER COUNTER ── */
+            const messageBox = document.getElementById('message');
+            const charCounter = document.getElementById('charCounter');
+            const maxChars = 300;
+
+            messageBox.addEventListener('input', function () {
+                const remaining = maxChars - messageBox.value.length;
+                charCounter.textContent = remaining + ' characters remaining';
+
+                /* Turn counter red when less than 50 left */
+                if (remaining < 50) {
+                    charCounter.classList.add('warning');
+                } else {
+                    charCounter.classList.remove('warning');
+                }
+            });
+
+            /* ── 2. FORM VALIDATION & SUBMISSION ── */
+            const form = document.getElementById('feedbackForm');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault(); /* stop page reload */
+
+                let isValid = true;
+
+                /* Helper — show error */
+                function showError(inputId, errorId) {
+                    const input = document.getElementById(inputId);
+                    const error = document.getElementById(errorId);
+                    input.classList.add('error');
+                    error.classList.add('show');
+                    isValid = false;
+                }
+
+                /* Helper — clear error */
+                function clearError(inputId, errorId) {
+                    const input = document.getElementById(inputId);
+                    const error = document.getElementById(errorId);
+                    input.classList.remove('error');
+                    error.classList.remove('show');
+                }
+
+                /* Clear all errors first */
+                clearError('fullName', 'nameError');
+                clearError('email', 'emailError');
+                clearError('phone', 'phoneError');
+                clearError('visitDate', 'dateError');
+                clearError('programme', 'progError');
+                clearError('message', 'msgError');
+
+                /* Validate Full Name */
+                const name = document.getElementById('fullName').value.trim();
+                if (name === '') {
+                    showError('fullName', 'nameError');
+                }
+
+                /* Validate Email */
+                const email = document.getElementById('email').value.trim();
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    showError('email', 'emailError');
+                }
+
+                /* Validate Phone */
+                const phone = document.getElementById('phone').value.trim();
+                if (phone === '') {
+                    showError('phone', 'phoneError');
+                }
+
+                /* Validate Date */
+                const date = document.getElementById('visitDate').value;
+                if (date === '') {
+                    showError('visitDate', 'dateError');
+                }
+
+                /* Validate Programme */
+                const programme = document.getElementById('programme').value;
+                if (programme === '') {
+                    showError('programme', 'progError');
+                }
+
+                /* Validate Message */
+                const message = document.getElementById('message').value.trim();
+                if (message.length < 10) {
+                    showError('message', 'msgError');
+                }
+
+                /* If all valid — show confirmation */
+                if (isValid) {
+                    document.getElementById('confirmMsg').classList.add('show');
+                    form.reset();
+                    charCounter.textContent = maxChars + ' characters remaining';
+                    charCounter.classList.remove('warning');
+                }
+            });
+
+        </script>
+
+    </body>
+</html>

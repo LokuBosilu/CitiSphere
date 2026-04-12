@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - provide your student name</title>
+    <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+    <link rel="stylesheet" href="css/Style.css">
+    <link rel="stylesheet" href="css/pageEditor_validator.css"> <!-- External CSS link -->
+
+</head>
+<body>
+
+    <header id="top">
+        <div class="nav-top">
+            <a href="home.html" class="logo" aria-label="CitiSphere home">
+                <div class="logo-mark" aria-hidden="true">🏢</div>
+                <div class="logo-name">CitiSphere</div>
+            </a>
+            <nav aria-label="main-nav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>                    
+                    <li><a href="ais.html">Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+    <section class="stud">
+        <h2>B. N. Jayasuriya, Oasis, Student 1</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section>
+                <h2 id="home">Home page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The home page implements semantic HTML5 elements (header, nav, main, section, footer) with ARIA labels for accessibility, while CSS custom properties define 11 reusable color variables (--c-primary, --c-accent, etc.) ensuring consistent theming and easy maintenance. 
+                            The layout uses Flexbox with properties like display: flex, justify-content: space-between, gap, and flex-wrap for responsive positioning of navigation, gallery, and footer elements. Key positioning techniques include position: sticky on the header with z-index: 200 for persistent navigation, position: relative on containers, and position: absolute for custom emoji bullets (🏙️) via ::before pseudo-elements. 
+                            The hero section features a linear-gradient background (135deg teal to sky blue), an ::after pseudo-element with clip-path: ellipse() for curved edges, and negative margins (margin: -2.5rem -1.5rem) to achieve full-width display. Typography uses clamp() for fluid responsive sizing (clamp(2rem, 5vw, 3.4rem)) that scales without media queries, while gallery tiles use background-image swaps and transform: scale(1.1) on hover with transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) for smooth animations. 
+                            The max-width: 1280px pattern with margin: 0 auto centers content, while a single media query at @media (max-width: 768px) handles responsive adjustments. 
+                            Page-specific styles are embedded within the home.html file's style tag, with global.css providing reusable components across the site.</p> 
+                    
+                    <h3>Accessibility</h3>
+                        <p>Accessibility was addressed in the home page through multiple complementary strategies. Semantic HTML5 structure using landmark elements (header, nav, main, section, footer) enables screen readers to identify and announce different page regions, allowing users to navigate directly to sections using shortcuts. 
+                            ARIA labels were strategically added to distinguish navigation regions (aria-label="main-nav" for primary navigation, aria-label="Footer navigation" for footer menu, aria-label="CitiSphere home" for logo), while aria-hidden="true" on decorative emoji icons prevents unnecessary announcements. 
+                            A logical heading hierarchy using h1 for main section titles, h2 for subtitles, and h4 for descriptive text allows screen reader users to navigate efficiently by jumping between headings. Color contrast was carefully implemented with dark text (#141414) on white backgrounds, white text on teal headers (#2a7f8d), and mint links (#a8d8b9) on dark footers, ensuring readability for users with low vision or color blindness. 
+                            Keyboard navigation is fully supported with all interactive elements accessible via Tab key in logical visual flow, with href attributes enabling Enter key activation. Descriptive link text like "Explore Our Mission" instead of generic "Click here" enables screen reader users to understand link destinations without surrounding context. 
+                            Responsive design employs relative units (rem, em), fluid typography using clamp() functions, and max-width containers to support browser zoom without horizontal scrolling.  
+                            The implementation achieves strong foundational accessibility but would benefit from improvements including correcting invalid HTML nesting, adding skip-to-content links, implementing ARIA labels on gallery tiles, adding custom focus-visible styles, and respecting prefers-reduced-motion preferences.</p>
+                    
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST1.html#splashVal">Home Page validation report</a></p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                    <h3>Link to the page</h3>
+                        <p><a href="home.html">Home Page</a></p>
+            </section>
+
+            <section>
+                <h2 id="gallery">Gallery Page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The gallery page implements an interactive photo gallery combining CSS Grid layout, embedded styling, Google Fonts (Cormorant Garamond and DM Sans loaded via external stylesheet), and vanilla JavaScript for dynamic content generation and modal interactions. The layout uses CSS Grid with grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) creating a responsive grid that automatically adjusts columns based on viewport width, with gap: 1.4rem for consistent spacing between thumbnail cards. 
+                            Each thumbnail card features position: relative for absolutely positioned overlays, with hover effects creating transform: translateY(-6px) scale(1.02) elevation combined with enhanced box-shadow (0 16px 52px) for depth perception, while a .thumb-hint overlay transitions from opacity: 0 to 1 via JavaScript-controlled .hovered class addition rather than pure CSS :hover pseudo-class. 
+                            JavaScript dynamically generates eight gallery cards from an items array containing SDG 11 topics using forEach iteration and createElement methods, building article elements with tabIndex: 0 for keyboard accessibility, role="listitem" for semantic context, and aria-label attributes describing each card's purpose. 
+                            The modal system employs position: fixed with inset: 0 for full-screen overlay, z-index: 500 to float above content, backdrop-filter: blur(5px) for frosted glass effect, and transitions between display: none and display: flex via .open class, with CSS keyframe animations (fadein at 0.22s and slideup at 0.3s) creating smooth entrance effects. 
+                            Modal content includes header images with object-fit: cover, category badges, descriptions, source citations, and user customization controls using data attributes (data-c for colors, data-f for fonts) that dynamically modify inline styles, with aria-pressed attributes indicating selected states. Accessibility features include comprehensive focus management where lastFocus stores the previous element, mClose.focus() moves focus to the close button on open, and closeModel() restores focus on dismiss, while keyboard support includes Escape key closing, click-outside-to-close detection, and Enter/Space activation on thumbnails. 
+                            Page-specific styles are embedded in a style tag duplicating the color palette variables for theme consistency, while global.css provides reusable header, footer, and navigation components, demonstrating separation of concerns between shared and page-specific styling.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility was addressed in the gallery page through semantic article elements with role="listitem" for screen reader context, tabIndex: 0 for keyboard focusability, and dynamically generated aria-label attributes providing clear interaction instructions like "title + '. press Enter to expand'". JavaScript-enhanced keyboard navigation supports Enter and Space keys to open modals, Escape key for dismissal, and click-outside-to-close functionality, while focus management implements proper patterns using lastFocus to store the active element before modal opens, mClose.focus() to move focus to the close button when modal appears, and lastFocus.focus() to restore focus to the original thumbnail when modal closes, preventing disorienting focus jumps. 
+                            Hover state parity is achieved through JavaScript event listeners (mouseenter/mouseleave) adding/removing the .hovered class, ensuring identical visual feedback (transform, box-shadow) occurs for both :hover and :focus-visible states specified in CSS (.thumb.hovered, .thumb:focus-visible), providing equivalent experience for mouse and keyboard users. The modal dialog includes role="dialog" and aria-modal="true" attributes, while customization controls use data-c and data-f attributes with aria-pressed states toggling between "true" and "false" to communicate selected button states to screen readers. 
+                            Image accessibility provides alt attributes on dynamically inserted images pulled from the items array, aria-hidden="true" on decorative hint text prevents redundant announcements, and color contrast maintains high readability standards with dark text on light backgrounds. 
+                            The implementation demonstrates progressive enhancement where thumbnail cards are generated with full semantic markup and accessibility attributes before interaction, comprehensive keyboard support without requiring mouse input, and proper focus management preventing focus loss or modal trapping, though improvements could include skip-to-gallery links, aria-live regions announcing modal state changes, and enhanced visible focus indicators beyond browser defaults</p>
+
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST1.html#volunteerVal">Gallery Page validation report</a></p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="gallery.html">Gallery page</a></p>
+            </section>
+
+            <section>
+                <h2 id="content">Content Page</h2>
+                    <h3>Technical Description</h3>
+                        <p>The content page implements an article layout combining fixed background hero imagery with background-attachment: fixed creating parallax scrolling, a ::before pseudo-element overlay using rgba(0,0,0,0.5) for improved text contrast, and sticky sidebar navigation using position: sticky with top: 50% and transform: translateY(-40%) keeping the menu vertically centered during scrolling. 
+                            The sidebar contains anchor links (#intro, #key-targets, #challenges, #solutions, #Progress) enabling smooth scroll navigation to content sections, while the main content area uses margin-left: 200px and margin-top: -35% to position beside the sidebar and overlap the hero section creating a layered effect. 
+                            Typography employs section class headings at font-size: 1.8rem, paragraph text at 1.1rem with line-height: 1.8 and text-align: justify, and images centered using width: 50%, display: block, and margin: auto with descriptive alt attributes. The responsive design at @media (max-width: 786px) transforms the sticky sidebar into a slide-out mobile menu using position: fixed with left: -210px (hidden off-screen), a toggle button (☰) with position: fixed and z-index: 1100 appearing only on mobile, and .open class shifting the sidebar to left: 0 via transition: 0.3s ease-in-out, while content adjustments include margin-left: 0, container expanding to max-width: 95%, sidebar ul switching to display: flex with flex-wrap for horizontal layout, reduced font sizes, and images expanding to width: 90%. 
+                            The page demonstrates separation of concerns with global.css providing header/footer components, content.css defining reusable layout patterns, and inline styles for page-specific hero background customization, maintaining SDG 11 theme consistency through teal sidebar colors (rgb(20,108,148)) and semantic HTML structure using header, nav, main, footer landmarks with descriptive id attributes enabling accessibility and navigation.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility was addressed in the content page through semantic HTML landmarks (header, nav, main, footer) inherited from global.css, descriptive id attributes on content sections (#intro, #key-targets, #challenges, #solutions, #Progress) enabling anchor link navigation and screen reader landmark identification, and ARIA labels on navigation elements (aria-label="main-nav" and aria-label="Footer navigation") distinguishing multiple navigation regions. 
+                            The sidebar navigation provides keyboard-accessible anchor links with Enter key activation allowing users to jump directly to content sections, while position: sticky keeps navigation persistently available throughout scrolling. Image accessibility implements alt attributes on all images with descriptive text matching section context, though spelling errors exist ("intruduction" should be "introduction") requiring correction. The hero section overlay using rgba(0,0,0,0.5) ensures sufficient color contrast between white heading text and background image for users with low vision, while background-attachment: fixed parallax is purely decorative without interfering with content access. 
+                            Typography employs font-size: 1.1rem with line-height: 1.8 and max-width: 80% preventing excessive line lengths, with responsive reductions to 1rem on mobile maintaining readability. 
+                            However, improvements needed include adding ARIA attributes to the mobile toggle button (aria-expanded, aria-label="Toggle navigation menu") communicating drawer state to screen readers, implementing prefers-reduced-motion support for the transition: 0.3s sidebar animation respecting user preferences for reduced motion, correcting heading hierarchy using proper h1-h6 nesting rather than all h2 elements, adding skip-to-content links bypassing sidebar navigation, implementing focus-visible styles for keyboard navigation indicators, and ensuring the negative margin technique (margin-top: -35%) doesn't create accessibility issues when zoomed to 200%.</p>
+
+                    <h3>Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p><a href="validation_ST1.html#contentVal">Content Page validation report</a></p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                        
+                    <h3>Link to the page</h3>
+                        <p><a href="content_ST1.html">Content page</a></p>
+            </section>
+
+            <section>
+                <h2 id="challenge"> Challenges and Lessons Learned</h2>
+                    <p>Integration of the navigation logo caused significant problems when adding the CitiSphere logo image to the header due to sizing inconsistencies, alignment issues, and display differences across browsers. 
+                        Standard img tags within the .logo anchor created vertical alignment problems despite attempts using vertical-align, line-height, and Flexbox align-items properties, while image sizing created aspect ratio distortions resulting in pixelation when stretched or excessive whitespace when constrained. 
+                        Alternative background-image solutions showed rendering artifacts with transparent PNGs, SVG versions proved complex with fill colors that couldn't reference CSS variables, and nested elements failed to respect container dimensions causing mobile overflow. Following numerous experiments with different formats (PNG, JPG, SVG), sizing strategies (pixels, percentages, viewport units), and alignment methods (Flexbox, absolute positioning, transform), the pragmatic solution replaced the custom logo with an emoji icon (🏢) offering zero loading cost, automatic scaling via font-size, built-in Unicode support, consistent cross-browser compatibility, and no external dependencies, implemented as a .logo-mark div with width: 42px, height: 42px, border-radius: 50%, and background: var(--c-accent).
+                        <strong>The lesson learned</strong> emphasized that technically "ideal" solutions don't always translate to practical implementation, revealing the value of pragmatic decision-making where simpler alternatives (Unicode emoji) often provide superior reliability and performance compared to complex custom assets, while demonstrating that browser compatibility and maintenance simplicity should sometimes outweigh aesthetic perfection, and highlighting the importance of knowing when to abandon a struggling approach rather than persisting with diminishing returns, ultimately teaching that effective web development requires balancing design aspirations with technical constraints and choosing solutions that work consistently across all contexts even if they represent compromises on original vision.
+                    </p>
+                    <p>The CitiSphere project presented several significant technical challenges requiring problem-solving and iterative refinement. 
+                        Color palette implementation proved challenging as establishing an appropriate SDG 11 theme required evaluating three different palettes—initially experimenting with bright oranges and greens from the previous GreenPulse project that failed to create visual cohesion and caused accessibility contrast issues—before selecting the teal-yellow-mint combination (#2a7f8d, #ffd166, #a8d8b9) representing urban sustainability through water, energy, and nature associations. 
+                        Implementation involved mapping color variables across multiple CSS files (global.css, home.css, gallery embedded styles, content.css), updating all custom properties in :root selectors, replacing hardcoded hex values throughout hundreds of lines of code, and verifying each color combination met WCAG AA contrast ratios using accessibility testing tools, with particularly challenging pairings like white text on teal headers requiring iterative adjustments to achieve the minimum 4.5:1 ratio. 
+                        <strong>The lesson learned</strong> highlighted the critical importance of establishing a complete design system with CSS custom properties at project inception rather than making incremental changes, demonstrating that using variables consistently (var(--c-primary) instead of hardcoded values) transforms palette changes from hunting through scattered hex codes across multiple files into updating 11 centralized values in one location, while reinforcing that accessibility testing must occur during the design phase rather than as an afterthought, ultimately teaching that upfront planning and systematic implementation patterns dramatically reduce refactoring complexity and prevent the cascading errors that arise when design decisions are made without considering their technical implementation across an entire codebase.
+                    </p>             
+            </section>
+
+            <section>
+                <h2 id="compliance"> Compliance</h2>
+                    <p>According to the janet compliance copyright laws have been assured as the images used in the above pages are referenced and attributed to, moreover, the accessibility measures have been assured (for instance alt text), and other such minor laws have been assured.</p> 
+
+                    
+            </section>
+
+            <section>
+                <h2 id="Contribution"> Group Meetings and Individual Contribution Log</h2>
+                    
+                        <table >
+    
+                            <thead>
+                                <tr>
+                                    <th colspan="6">Group Meetings and Contribution Log</th>
+                                </tr>
+                                <tr>
+                                    <th>Meeting</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Format</th>
+                                    <th>Objective</th>
+                                    <th>Attended</th>
+                                    <th>Your Individual Contribution</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>4 Feb 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>discussed the theme and the SDG goal</td>
+                                    <td>Yes</td>
+                                    <td>we agreed to take the SDG goal 11 sustainable cities and communities</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>2</td>
+                                    <td>5 Feb 2026</td>
+                                    <td>Online</td>
+                                    <td>talked about the roles and a name for the web page</td>
+                                    <td>Yes</td>
+                                    <td>we agreed on the name 'CitiSphere' and i took the role of the student 1 to complete the home page and the gallery section</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>3</td>
+                                    <td>20 Feb 2026</td>
+                                    <td>Hybrid</td>
+                                    <td>Progress review</td>
+                                    <td>Yes</td>
+                                    <td>we reviewed the volor palette and the layout with what i made and decided to change it after discussing with my teammates</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>4</td>
+                                    <td>2 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Progress review and the content page detail</td>
+                                    <td>Yes</td>
+                                    <td>Looked at the current progress of all the members and talked about common errors that might apear</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>5</td>
+                                    <td>24 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Final Web progress review</td>
+                                    <td>Yes</td>
+                                    <td>Had a look into the final outputs of all the pages and the content pages and discussed about the page editor and the validation Page</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>6</td>
+                                    <td>25 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Web page finalisation</td>
+                                    <td>Yes</td>
+                                    <td>Combined all the web pages from the team members and put it all together and created the final completed web page. and discussed about the validation page and the page editor contents</td>
+                                </tr>
+                        
+                            </tbody>
+                        
+                        </table>
+                    
+            </section>
+
+            <section>
+                <h2 id="ref">References</h2>
+                    <br><br>
+                    <ul class="ref">
+                        <li>Bosilu, J. (2026). [CitiSphere logo and favicon depicting a city building icon] [AI-generated image using Ideogram AI].</li>
+                        <li>Bosilu, J. (2026). [Three home page gallery images depicting sustainable city themes] [AI-generated images using Canva AI].</li>
+                        <li>Bosilu, J. (2026). [Hero background image for Inclusive Cities content page] [AI-generated image using Ideogram AI].</li>
+                        <li>Bosilu, J. (2026). [Image depicting urban housing and informal settlements] [AI-generated image using Ideogram AI]</li>
+                        <li>Bosilu, J. (2026). [Image depicting SDG 11 housing targets and data] [AI-generated image using Ideogram AI].</li>
+                        <li>Bosilu, J. (2026). [Image depicting rapid urbanisation challenges] [AI-generated image using Ideogram AI].</li>
+                        <li>Bosilu, J. (2026). [Image depicting community housing solutions] [AI-generated image using Ideogram AI].</li>
+                        <li>Bosilu,  J. (2026). [Image depicting urban progress metrics] [AI-generated image using Ideogram AI].</li>
+                        <li>United Nations Human Settlements Programme. (2022). World cities report 2022. <a href="https://unhabitat.org">https://unhabitat.org</a></li>
+                        <li>World Bank. (2024). Urban development overview.<a href="https://www.worldbank.org/en/topic/urbandevelopment">https://www.worldbank.org/en/topic/urbandevelopment</a></li>
+                        <li>World Health Organization. (n.d.). Urban green spaces.<a href="https://www.who.int/news-room/fact-sheets/detail/urban-green-spaces">https://www.who.int/news-room/fact-sheets/detail/urban-green-spaces</a></li>
+                    </ul>
+            </section>
+
+            <p class="top"><a href="#">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <li>Student 1
+                    <ul>
+                        <li><a href="#home">Home page </a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#content">Content</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="brand"> CitiSphere - SDG 11</div>
+                <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Bosilu w2181721; Page Editor Page</p>
+            </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+            <div class="footer-meta">
+                    <a href="pageEditor_ST1.html">📄 Page Editor</a>
+                    <a href="validation_ST1.html">✅ Validation</a>
+                    <a href="#" class="small">♿ Accessibility</a>
+            </div>
+        </div>
+        <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>
+        
+    </footer>
+</body>
+</html>

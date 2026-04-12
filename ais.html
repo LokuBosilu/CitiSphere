@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere – Action Impact Simulator</title>
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+        
+
+        <style>
+            /* Simulator section styling */
+            .ais-section {
+                max-width: 1100px;
+                margin: 2.5rem auto 3rem auto;
+                padding: 0 1.2rem;
+                font-family: Georgia, 'Times New Roman', serif;
+            }
+
+            /* Page heading block styling */
+            .ais-heading {
+                text-align: center;
+                margin-bottom: 2.2rem;
+                padding-bottom: 1.2rem;
+                border-bottom: 3px solid var(--c-primary);
+            }
+
+            .ais-heading h1 {
+                font-size: 2rem;
+                color: var(--c-primary-d);
+                margin: 0 0 0.4rem 0;
+                letter-spacing: 0.5px;
+            }
+
+            .ais-heading p {
+                font-size: 1rem;
+                color: var(--c-earth);
+                margin: 0;
+                max-width: 620px;
+                margin: 0 auto;
+                line-height: 1.6;
+            }
+
+            /* Responsive card grid layout */
+            .ais-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+
+            /* Base styling and transitions for action cards */
+            .ais-card {
+                background-color: var(--c-surface);
+                border: 2px solid var(--c-border);
+                border-radius: 12px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            }
+
+            /* Card hover state effects */
+            .ais-card:hover {
+                transform: scale(1.03);
+                border-color: var(--c-primary);
+                box-shadow: 0 6px 20px rgba(42, 127, 141, 0.25);
+            }
+
+            /* Selected card state (toggled via JS) */
+            .ais-card.selected {
+                border: 3px solid var(--c-primary);
+                background-color: rgba(168, 216, 185, 0.15);
+                box-shadow: 0 0 0 4px rgba(42, 127, 141, 0.35), 0 6px 20px rgba(20, 20, 20, 0.12);
+            }
+
+            /* Card image styling */
+            .ais-card img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                display: block;
+            }
+
+            /* Card body container */
+            .ais-card-body {
+                padding: 1rem 1rem 1.2rem 1rem;
+                position: relative;
+            }
+
+            /* Points badge styling */
+            .ais-badge {
+                position: absolute;
+                top: 0.8rem;
+                right: 0.8rem;
+                background-color: var(--c-accent);
+                color: var(--c-primary-d);
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 0.2rem 0.55rem;
+                border-radius: 999px;
+                letter-spacing: 0.5px;
+            }
+
+            /* Card title typography */
+            .ais-card-body h2 {
+                font-size: 1.05rem;
+                color: var(--c-primary-d);
+                margin: 0 0 0.4rem 0;
+                padding-right: 3.5rem;
+            }
+
+            /* Card description typography */
+            .ais-card-body p {
+                font-size: 0.88rem;
+                color: var(--c-muted);
+                margin: 0;
+                line-height: 1.5;
+            }
+
+            /* Selected checkmark indicator (hidden by default) */
+            .ais-card-body .ais-check {
+                display: none;
+                font-size: 0.8rem;
+                color: var(--c-primary);
+                margin-top: 0.5rem;
+                font-weight: 600;
+            }
+
+            .ais-card.selected .ais-card-body .ais-check {
+                display: block;
+            }
+
+            /* Results area container */
+            .ais-results {
+                margin-top: 2.5rem;
+                padding: 1.5rem 1.8rem;
+                background-color: var(--c-surface);
+                border-top: 4px solid var(--c-primary);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            /* Score display typography */
+            .ais-results-score {
+                font-size: 1rem;
+                color: var(--c-primary-d);
+            }
+
+            .ais-results-score span {
+                display: inline-block;
+                font-size: 2.6rem;
+                font-weight: 700;
+                color: var(--c-accent-d);
+                line-height: 1;
+                margin-right: 0.25rem;
+            }
+
+            /* Impact level display typography */
+            .ais-results-level {
+                text-align: right;
+            }
+
+            .ais-results-level p {
+                font-size: 0.85rem;
+                color: var(--c-muted);
+                margin: 0 0 0.2rem 0;
+            }
+
+            .ais-results-level span {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: var(--c-primary-d);
+            }
+
+            /* Impact level colour modifiers (applied via JS) */
+            .ais-level-low  { color: var(--c-earth) !important; }
+            .ais-level-med  { color: var(--c-primary) !important; }
+            .ais-level-high { color: var(--c-primary-l) !important; }
+
+            /* Reset button styling */
+            .ais-reset-btn {
+                display: block;
+                margin: 1.2rem auto 0 auto;
+                padding: 0.65rem 2rem;
+                background-color: var(--c-primary);
+                color: #ffffff;
+                border: 2px solid var(--c-primary);
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                cursor: pointer;
+                letter-spacing: 0.5px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+            }
+
+            .ais-reset-btn:hover {
+                background-color: var(--c-primary-d);
+                border-color: var(--c-primary-d);
+                color: #ffffff;
+            }
+        </style>
+
+    </head>
+    <body>
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html" class="active">Simulator</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                   </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="ais-section" aria-label="Action Impact Simulator">
+
+                <div class="ais-heading">
+                    <h1> Sustainable Cities Action Impact Simulator</h1>
+                    <p>
+                        Select the sustainable actions you take (or plan to take) in your city.
+                        Watch your impact Score grow and see how your choices shape the environment around you.
+                    </p>
+                </div>
+
+                <div class="ais-grid" id="ais-card-grid">
+
+                    <div class="ais-card" data-points="4" role="button" tabindex="0" aria-pressed="false" aria-label="Ditch the Car – 4 points">
+                        <img src="images/card1.jpg" alt="Person cycling in the city">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">4 pts</span>
+                            <h2> Ditch the Car</h2>
+                            <p>Use public transit or cycle for your daily commute instead of driving.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                    <div class="ais-card" data-points="3" role="button" tabindex="0" aria-pressed="false" aria-label="Rooftop Gardens – 3 points">
+                        <img src="images/card2.jpg" alt="Green balcony garden in the city">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">3 pts</span>
+                            <h2> Rooftop Gardens</h2>
+                            <p>Plant a balcony or rooftop garden to bring greenery into urban spaces.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                    <div class="ais-card" data-points="5" role="button" tabindex="0" aria-pressed="false" aria-label="E-Waste Recycling – 5 points">
+                        <img src="images/card3.jpg" alt="A box of old electronics ready for recycling">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">5 pts</span>
+                            <h2> E-Waste Recycling</h2>
+                            <p>Properly recycle old tech at certified drop-off points instead of landfill.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                    <div class="ais-card" data-points="3" role="button" tabindex="0" aria-pressed="false" aria-label="Community Clean-up – 3 points">
+                        <img src="images/card4.jpg" alt="Volunteers picking up litter in a park">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">3 pts</span>
+                            <h2> Community Clean-up</h2>
+                            <p>Volunteer just 2 hours a month to keep local parks and streets clean.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                    <div class="ais-card" data-points="2" role="button" tabindex="0" aria-pressed="false" aria-label="Smart Energy – 2 points">
+                        <img src="images/card5.jpg" alt="LED light bulb glowing efficiently">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">2 pts</span>
+                            <h2> Smart Energy</h2>
+                            <p>Switch to LED bulbs and smart thermostats to cut your home energy use.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                    <div class="ais-card" data-points="2" role="button" tabindex="0" aria-pressed="false" aria-label="Shop Local – 2 points">
+                        <img src="images/card6.jpg" alt="Colourful vegetables at a local farmers market">
+                        <div class="ais-card-body">
+                            <span class="ais-badge">2 pts</span>
+                            <h2> Shop Local</h2>
+                            <p>Buy groceries from local urban farmers' markets to reduce food miles.</p>
+                            <div class="ais-check">✔ Action Selected</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="ais-results" id="ais-results" aria-live="polite" aria-atomic="true">
+                    <div class="ais-results-score">
+                        <span id="ais-score-value">0</span> Impact Points
+                    </div>
+                    <div class="ais-results-level">
+                        <p>Your Impact Level</p>
+                        <span id="ais-level-value">None</span>
+                    </div>
+                </div>
+
+                <button class="ais-reset-btn" id="ais-reset-btn" onclick="resetSimulator()">
+                    ↺ Reset Simulator
+                </button>
+
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <div>
+                    <div class="brand">CitiSphere - SDG 11</div>
+                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Indumina w2181730; Simulator Page</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">Home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageEditor_ST2.html">📄 Page Editor</a>
+                    <a href="validation_ST2.html">✅ Validation</a>
+                    <a href="pageEditor_ST2.html#ais" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 CitiSphere . IIT . COSC011W</div>
+        </footer>
+
+        <script src="javasc/ais.js"></script>
+
+    </body>
+</html>

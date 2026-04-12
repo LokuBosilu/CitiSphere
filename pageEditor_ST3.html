@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor - Tashandi Sakuni Nawanajana</title>
+    <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+    <link rel="stylesheet" href="css/Style.css">
+    <link rel="stylesheet" href="css/pageEditor_validator.css">
+</head>
+<body>
+
+    <!-- HEADER — CitiSphere shared template -->
+    <header id="top">
+        <div class="nav-top">
+            <a href="home.html" class="logo" aria-label="CitiSphere home">
+                <div class="logo-mark" aria-hidden="true">🏢</div>
+                <div class="logo-name">CitiSphere</div>
+            </a>
+            <nav aria-label="main-nav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="stud">
+        <h2>Tashandi Sakuni Nawanajana, Oasis, Student 3</h2>
+    </section>
+
+    <div class="container">
+        <main>
+
+            <!-- FEEDBACK PAGE -->
+            <section>
+                <h2 id="feedback">Feedback &amp; Programme Directory Page</h2>
+
+                <h3>Technical Description</h3>
+                <p>The Feedback page follows the shared CitiSphere template with a header, main content area, and footer. Inside the main area, three sections cover Programme Cards, Ratings and Reviews, and the Feedback Form, each labelled for screen reader support. 
+                    The programme cards section uses an iframe to embed four horizontally scrollable transport cards in an isolated scroll context, with horizontal scroll snapping for a clean swipe experience. 
+                    A sort dropdown sits above the cards. The ratings section displays three review cards in a three-column grid layout.
+                    The feedback form is split into two groups — Personal Details and Feedback Details — with varied input types and clearly associated labels. 
+                    Embedded CSS uses the site's shared colour variables for consistency. JavaScript handles a live character counter, submit validation with inline error messages, and a confirmation message with form reset on success.</p>
+
+                <h3>Accessibility</h3>
+                <p>All images include descriptive alt text. Every form field has a clearly associated label. Fields are grouped into logical sections with appropriate group labels. 
+                    Error messages appear directly beneath the relevant field. The confirmation message is announced automatically by screen readers. 
+                    The sort dropdown above the iframe cards section and the iframe itself both carry descriptive labels for assistive technology. Section headings are linked to their content for screen reader navigation. 
+                    Colour contrast between teal and white is maintained consistently throughout the page.
+                </p>
+
+                <h3>Link to the validation page</h3>
+                <p><a href="validation_ST3.html#feedbackVal">Feedback page validation report</a></p>
+
+                <h3>Link to the page</h3>
+                <p><a href="feedback.html">Feedback &amp; Programme Directory</a></p>
+            </section>
+
+            <!-- TEAM PAGE -->
+            <section>
+                <h2 id="team">Team Page</h2>
+
+                <h3>Technical Description</h3>
+                <p>The Team page uses the shared HTML template. Inside <code>&lt;main&gt;</code>, content is structured with a hero banner <code>&lt;section class="team-hero"&gt;</code>, a team grid <code>&lt;div class="team-grid"&gt;</code>, and an SDG mission strip at the bottom. The hero uses a CSS linear gradient background with <code>border-radius: 20px</code> and a <code>fadeDown</code> keyframe animation on page load. The <code>.sec-label</code> class from <code>global.css</code> is reused for the badge element.</p>
+
+                <p>Three member cards are arranged using CSS Grid with <code>grid-template-columns: repeat(3, 1fr)</code>. Each card is an <code>&lt;article&gt;</code> element containing a <code>&lt;div class="member-thumb-wrap"&gt;</code> which holds both the photo <code>&lt;img&gt;</code> and a hidden <code>&lt;div class="member-overlay"&gt;</code>. The overlay contains the member's full name in <code>&lt;h3&gt;</code>, role in <code>&lt;p class="overlay-role"&gt;</code>, a contribution summary, and a <code>&lt;ul class="overlay-pages"&gt;</code> list of pages as pill tags. The overlay uses <code>position: absolute; inset: 0</code> and starts at <code>opacity: 0; transform: translateY(15px)</code>, transitioning to fully visible on <code>:hover</code> and <code>:focus</code>. <code>overflow: hidden</code> on the wrapper clips the overlay within the card. Card hover uses <code>transform: translateY(-12px) scale(1.02)</code>. Photo zoom uses <code>transform: scale(1.08)</code> with <code>filter: brightness(0.45)</code>. Page load animations use <code>@keyframes fadeUp</code> with staggered <code>animation-delay</code> on each card.</p>
+
+                <h3>Accessibility</h3>
+                <p>All team member images include meaningful <code>alt</code> text. Each card has <code>tabindex="0"</code> for keyboard accessibility and <code>aria-label</code> for screen readers. The <code>:focus</code> selector mirrors all hover effects and <code>:focus-visible</code> adds a yellow outline using <code>var(--c-accent)</code>. Decorative emoji elements use <code>aria-hidden="true"</code>. Team avatar images are AI-generated for academic purposes and are referenced below. List items use <code>list-style: none !important</code> to override <code>global.css</code> without modifying the shared file.</p>
+
+                <h3>Link to the validation page</h3>
+                <p><a href="validation_ST3.html#teamVal">Team page validation report</a></p>
+
+                <h3>Link to the page</h3>
+                <p><a href="team.html">Team Page</a></p>
+            </section>
+
+            <!-- CONTENT PAGE -->
+            <section>
+                <h2 id="content">Content Page — Sustainable Transport &amp; Urban Planning</h2>
+
+                <h3>Technical Description</h3>
+                <p>The Content page covers Sustainable Transport and Urban Planning under SDG 11. It uses a two-column CSS Grid layout inside <code>&lt;main&gt;</code>: <code>grid-template-columns: 220px 1fr</code>. The left column is a sticky <code>&lt;aside class="side-nav"&gt;</code> with <code>position: sticky; top: 90px</code> that stays visible as the user scrolls. Seven <code>&lt;section&gt;</code> elements in the right column cover Introduction, Public Transport, Cycling, Walkable Cities, Rail and Metro, Benefits, and Take Action.</p>
+
+                <p>The hero banner uses a background photo with <code>position: absolute; inset: 0; object-fit: cover</code>, a gradient overlay at <code>z-index: 1</code>, and text at <code>z-index: 2</code>. Each section has a unique <code>id</code> for anchor links from the sidebar. <code>scroll-margin-top: 90px</code> prevents the sticky header from covering headings. Section images use <code>border-radius: 16px</code>, <code>box-shadow</code>, a teal border using <code>var(--c-primary-l)</code>, and hover zoom via <code>transform: scale(1.015)</code>. The Go to Top button is a <code>position: fixed</code> anchor linking to <code>&lt;div id="top"&gt;</code> — no JavaScript required.</p>
+
+                <h3>Accessibility</h3>
+                <p>Every image has descriptive <code>alt</code> text and a figure caption. All sections use <code>aria-labelledby</code>. The <code>&lt;aside&gt;</code> has <code>aria-label="Page sections"</code>. The Go to Top button has <code>aria-label="Go back to top of page"</code>. Headings follow a strict h1 → h2 → h3 hierarchy. Six images are used — citi.jpg, images.jpg, bus.avif, cycling.avif, walking.avif, train.avif — all sourced from royalty-free platforms and relevant to sustainable transport.</p>
+
+                <h3>Link to the validation page</h3>
+                <p><a href="validation_ST3.html#contentVal">Content page validation report</a></p>
+
+                <h3>Link to the page</h3>
+                <p><a href="content_ST3.html">Content Page — Sustainable Transport</a></p>
+            </section>
+
+            <!-- CHALLENGES -->
+            <section>
+                <h2 id="challenge">Challenges and Lessons Learned</h2>
+                <p>One of the main challenges was implementing JavaScript form validation so that error messages appeared beside the correct field rather than as a general popup. 
+                    My initial approach showed all errors at the top of the form. I resolved this by placing individual error span elements directly beneath each input and using classList.add('show') to reveal only the relevant one. 
+                    This taught me to plan the HTML structure before writing JavaScript, since the DOM layout directly affects where dynamic content appears.
+                </p>
+                
+                <p>A second challenge was getting the Team page hover overlay to stay within the card boundaries. The overlay was initially appearing outside the card and overlapping other elements. 
+                    The solution was setting position: relative on the parent and overflow: hidden to clip the overlay within it. 
+                    This taught me how CSS positioning contexts work — a child with position: absolute positions relative to its nearest positioned ancestor.
+                </p>
+
+                <p>A third challenge was CSS colour consistency. Early versions used hardcoded colour values. 
+                    When the team reviewed consistency, I had to refactor all page-specific CSS to use shared custom properties from the global stylesheet. 
+                    This taught me the value of CSS design tokens — one variable change updates every element that references it.
+                </p>
+
+                <p>A fourth challenge was implementing the programme cards using an iframe. 
+                    My first attempt embedded the entire card HTML inline inside the iframe using the srcdoc attribute, which made the file bloated and hard to read. 
+                    I later refactored this to use a clean external file loaded via the src attribute instead. 
+                    This taught me that iframes work best when pointing to a separate file, keeping each file focused and maintainable.
+                </p>
+
+                <p>Finally, the horizontal scroll programme cards worked on desktop but were awkward on mobile. 
+                    Adding webkit-overflow-scrolling: touch and implementing scroll snapping on each card resolved this and created a polished experience on both desktop and mobile devices.
+                </p>
+            </section>
+
+            <!-- COMPLIANCE -->
+            <section>
+                <h2 id="compliance">Compliance</h2>
+
+                <p>All pages I implemented comply with JANET regulations governing web page publication. All content is original, educational, and directly relevant to SDG 11 — Sustainable Cities and Communities. No offensive or inappropriate content has been published, in line with JANET's Acceptable Use Policy (AUP).</p>
+
+                <p>Images were sourced from royalty-free platforms (Unsplash and Pexels) and an AI image generation tool. All resources are referenced below. No copyrighted material has been reproduced without permission. The feedback form does not transmit or store any data — all form interaction is client-side only, consistent with GDPR and the UK Data Protection Act 2018.</p>
+
+                <p>All pages follow WCAG 2.1 AA accessibility guidelines as required by the Public Sector Bodies Accessibility Regulations 2018. Semantic HTML, alt text, keyboard navigation, and ARIA attributes have been used throughout. All code was written independently without using pre-made templates from the internet. <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html" target="_blank">See the lecture notes for more details on compliance.</a></p>
+            </section>
+
+            <!-- GROUP MEETINGS -->
+            <section>
+                <h2 id="group">Group Meetings and Individual Contribution Log</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="6">Group Meetings and Contribution Log</th>
+                        </tr>
+                        <tr>
+                            <th>Meeting</th>
+                            <th>Date &amp; Time</th>
+                            <th>Format</th>
+                            <th>Objective</th>
+                            <th>Attended</th>
+                            <th>Your Individual Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>4 Feb 2026</td>
+                            <td>Face-to-face</td>
+                            <td>Discussed the theme and the SDG goal</td>
+                            <td>Yes</td>
+                            <td>I agreed with the team to choose SDG 11 — Sustainable Cities and Communities as our website theme and contributed to the discussion on making the website action-focused.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>5 Feb 2026</td>
+                            <td>Online</td>
+                            <td>Talked about the roles and a name for the web page</td>
+                            <td>Yes</td>
+                            <td>I agreed on the name CitiSphere and accepted the role of Student 3, taking responsibility for the Feedback page, Team page, and Content page on Sustainable Transport.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>20 Feb 2026</td>
+                            <td>Hybrid</td>
+                            <td>Progress review</td>
+                            <td>Yes</td>
+                            <td>I reviewed the colour palette and layout created by Student 1 and agreed with the team to update the design. I shared my initial HTML structure for the Feedback and Team pages.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>2 Mar 2026</td>
+                            <td>Online</td>
+                            <td>Progress review and the content page detail</td>
+                            <td>Yes</td>
+                            <td>I reviewed the current progress of all team members and discussed common errors. I confirmed the content structure for my Content page on Sustainable Transport.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>24 Mar 2026</td>
+                            <td>Online</td>
+                            <td>Final web progress review</td>
+                            <td>Yes</td>
+                            <td>Walked through the final outputs of all pages together and discussed the Page Editor and Validation page requirements. Confirmed all three of my pages were complete and ready.</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>25 Mar 2026</td>
+                            <td>Online</td>
+                            <td>Web page finalisation</td>
+                            <td>Yes</td>
+                            <td>Combined all web pages from team members into the final completed website and had a team discussion about what we need to include in the Page Editor and Validation pages.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- REFERENCES -->
+            <section>
+                <h2 id="ref">References</h2>
+                <br><br>
+                <ul class="ref">
+                    <li>Unsplash (2026) <i>Unsplash — Free high-resolution photos.</i> Available at: <a href="https://unsplash.com">https://unsplash.com</a> (Last accessed: 25 Mar 2026).</li>
+                    <li>Pexels (2026) <i>Pexels — Free stock photos and videos.</i> Available at: <a href="https://pexels.com">https://pexels.com</a> (Last accessed: 25 Mar 2026).</li>
+                    <li>MDN Web Docs (2026) <i>MDN Web Docs — HTML, CSS and JavaScript reference.</i> Available at: <a href="https://developer.mozilla.org">https://developer.mozilla.org</a> (Last accessed: 28 Mar 2026).</li>
+                    <li>W3C (2026) <i>W3C Markup Validation Service.</i> Available at: <a href="https://validator.w3.org">https://validator.w3.org</a> (Last accessed: 28 Mar 2026).</li>
+                    <li>W3Schools (2026) <i>W3Schools — HTML, CSS and JavaScript tutorials.</i> Available at: <a href="https://www.w3schools.com">https://www.w3schools.com</a> (Last accessed: 28 Mar 2026).</li>
+                    <li>Nawanajana, T.S. (2026). [Team avatar illustrations for team.html] [AI-generated images for academic purposes only].</li>
+                    <li>Duckett, J. (2011) <i>HTML and CSS: Design and Build Websites.</i> John Wiley &amp; Sons. Indianapolis.</li>
+                    <li>University of Westminster (2026) <i>JANET Compliance — 4COSC011W Module Materials.</i> Available at: <a href="https://intranet.ecs.westminster.ac.uk/modules/4COSC011W/compliance.html">https://intranet.ecs.westminster.ac.uk</a> (Last accessed: 28 Mar 2026).</li>
+                </ul>
+            </section>
+
+            <p class="top"><a href="#">Go top</a></p>
+
+        </main>
+
+        <!-- Sidebar -->
+        <aside>
+            <h3>Core pages developed:</h3>
+            <ul class="top-level-ul">
+                <li>Student 3</li>
+                <ul>
+                    <li><a href="#feedback">Feedback Page</a></li>
+                    <li><a href="#team">Team Page</a></li>
+                    <li><a href="#content">Content Page</a></li>
+                </ul>
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+
+    </div>
+
+    <!-- FOOTER — CitiSphere shared template -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="brand">CitiSphere - SDG 11</div>
+                <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Sakuni w2181724; Feedback &amp; Team Page</p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="home.html">Home</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="ais.html">Simulator</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="team.html">Team</a>
+            </nav>
+            <div class="footer-meta">
+                <a href="pageEditor_ST3.html">📄 Page Editor</a>
+                <a href="validation_ST3.html">✅ Validation</a>
+                <a href="#" class="small">♿ Accessibility</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 CitiSphere . IIT . COSC011W</div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+    programme-cards.html
+    ════════════════════════════════════════════════════════
+    Loaded by feedback.html via:
+        <iframe src="programme-cards.html" ...>
+
+    This file must sit in the same folder as feedback.html.
+    It is not a standalone navigation page — it exists solely
+    to provide the four programme cards inside the iframe.
+
+    HOW THIS WORKS WITH THE PARENT IFRAME:
+    - feedback.html fixes the iframe height at 480px via
+      .programmes-iframe { height: 480px }.
+    - The .cards-scroll flex row here is wider than the iframe
+      viewport, which causes the browser to render a horizontal
+      scrollbar *inside* the iframe only.
+    - scroll-snap-type: x mandatory snaps cleanly to each card.
+    - target="_parent" on all CTA buttons ensures clicks open
+      in the main browser tab, not inside the iframe.
+    ════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Programme Cards</title>
+
+    <style>
+
+        /* ── 1. RESET ──────────────────────────────────────────
+           Remove default body margin so cards sit flush against
+           the iframe edges. overflow-x: auto enables horizontal
+           scrolling; overflow-y: hidden prevents a vertical bar. */
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f0f9f5;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        /* ── 2. SCROLL CONTAINER ───────────────────────────────
+           A flex row whose total card width (~1140px) intentionally
+           exceeds the iframe viewport, triggering a horizontal
+           scrollbar inside the iframe.
+           scroll-snap-type: x mandatory snaps the left edge of
+           each card to the viewport on drag or swipe.
+           -webkit-overflow-scrolling: touch adds iOS momentum. */
+        .cards-scroll {
+            display: flex;
+            flex-direction: row;
+            gap: 1.5rem;
+            padding: 1rem 1.2rem 1.2rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            box-sizing: border-box;
+        }
+
+        /* ── 3. CUSTOM SCROLLBAR ───────────────────────────────
+           Styled to match the CitiSphere teal palette.
+           height targets horizontal scrollbars only. */
+        .cards-scroll::-webkit-scrollbar        { height: 6px; }
+        .cards-scroll::-webkit-scrollbar-track  { background: #d4eee3; border-radius: 10px; }
+        .cards-scroll::-webkit-scrollbar-thumb  { background: #2a7f8d; border-radius: 10px; }
+        .cards-scroll::-webkit-scrollbar-thumb:hover { background: #1a5c67; }
+
+        /* ── 4. CARD TILE ──────────────────────────────────────
+           Fixed min/max width prevents cards from shrinking or
+           growing. flex-shrink: 0 stops flexbox compressing them.
+           scroll-snap-align: start snaps the left card edge to
+           the left edge of the scroll container on each snap. */
+        .prog-card {
+            min-width: 270px;
+            max-width: 270px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #d4eee3;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.10);
+            overflow: hidden;
+            scroll-snap-align: start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .prog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(42, 127, 141, 0.20);
+        }
+
+        /* ── 5. CARD IMAGE ─────────────────────────────────────
+           object-fit: cover crops the image to fill the fixed
+           height without distorting the aspect ratio. */
+        .prog-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ── 6. CARD BODY ──────────────────────────────────────
+           Padding around the tag, heading, text and button. */
+        .prog-card-body {
+            padding: 1.2rem;
+        }
+
+        .prog-card-body h3 {
+            color: #1a5c67;
+            font-size: 1.05rem;
+            margin: 0 0 0.4rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .prog-card-body p {
+            color: #5a7060;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            margin: 0 0 1rem;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ── 7. TAG BADGE ──────────────────────────────────────
+           Small pill label displayed above the card title. */
+        .prog-tag {
+            display: inline-block;
+            background: #f0f9f5;
+            color: #1e6b4a;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.18rem 0.6rem;
+            border-radius: 50px;
+            border: 1px solid #a8d8b9;
+            margin-bottom: 0.7rem;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ── 8. CTA BUTTON ─────────────────────────────────────
+           target="_parent" on the <a> tags ensures clicks open
+           in the parent browser tab, not inside the iframe. */
+        .prog-btn {
+            display: inline-block;
+            padding: 0.45rem 1.1rem;
+            background: #2a7f8d;
+            color: #ffffff;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-family: Arial, sans-serif;
+        }
+
+        .prog-btn:hover {
+            background: #1a5c67;
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SCROLL CONTAINER
+         Four cards laid out in a horizontal flex row.
+         The combined width exceeds the iframe viewport,
+         producing a scrollbar inside the iframe only. -->
+    <div class="cards-scroll" role="list" aria-label="Transport programme cards">
+
+        <!-- CARD 1 — City Bus Network -->
+        <div class="prog-card" role="listitem">
+            <img src="images/bus.avif"
+                 alt="City bus on a sustainable public transport route">
+            <div class="prog-card-body">
+                <span class="prog-tag">🚌 Public Transport</span>
+                <h3>City Bus Network</h3>
+                <p>Join the campaign to expand eco-friendly bus routes across the city, reducing car dependency and carbon emissions.</p>
+                <a href="#" class="prog-btn" target="_parent">Discover More</a>
+            </div>
+        </div>
+
+        <!-- CARD 2 — Urban Cycling Initiative -->
+        <div class="prog-card" role="listitem">
+            <img src="images/cycling.avif"
+                 alt="People cycling on a dedicated urban bike lane">
+            <div class="prog-card-body">
+                <span class="prog-tag">🚲 Cycling</span>
+                <h3>Urban Cycling Initiative</h3>
+                <p>Support the development of safe cycling infrastructure and bike-sharing schemes to encourage greener commutes.</p>
+                <a href="#" class="prog-btn" target="_parent">Discover More</a>
+            </div>
+        </div>
+
+        <!-- CARD 3 — Walkable Streets Project -->
+        <div class="prog-card" role="listitem">
+            <img src="images/walking.avif"
+                 alt="Pedestrians walking on a smart city walkway">
+            <div class="prog-card-body">
+                <span class="prog-tag">🚶 Walkability</span>
+                <h3>Walkable Streets Project</h3>
+                <p>Advocate for pedestrian-friendly streets, wider pavements and safer crossings to make walking a first choice.</p>
+                <a href="#" class="prog-btn" target="_parent">Discover More</a>
+            </div>
+        </div>
+
+        <!-- CARD 4 — Electric Rail Expansion -->
+        <div class="prog-card" role="listitem">
+            <img src="images/train.avif"
+                 alt="Electric metro train in a modern city">
+            <div class="prog-card-body">
+                <span class="prog-tag">🚆 Rail</span>
+                <h3>Electric Rail Expansion</h3>
+                <p>Be part of the push for cleaner electric rail networks that connect communities and cut transport emissions.</p><br>
+                <a href="#" class="prog-btn" target="_parent">Discover More</a>
+            </div>
+        </div>
+
+        <!-- CARD 5 — Air Mobility Programme -->
+        <div class="prog-card" role="listitem">
+            <img src="images/plane.avif"
+                 alt="Urban air mobility vehicle flying over a modern city">
+            <div class="prog-card-body">
+                <span class="prog-tag">🚁 Air Mobility</span>
+                <h3>Air Mobility Programme</h3>
+                <p>Explore the future of urban air transport with electric air taxis and drone delivery networks reducing ground congestion.</p>
+                <a href="#" class="prog-btn" target="_parent">Discover More</a>
+            </div>
+        </div>
+
+    </div><!-- /cards-scroll -->
+
+</body>
+</html>

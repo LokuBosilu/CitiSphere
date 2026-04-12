@@ -4,9 +4,304 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>CitiSphere</title>
-        <link rel="icon" type="image/x-icon" href="../Web Dev CW/images/favicon.ico">
-        <link rel="stylesheet" href="css/global.css">
-        <link rel="stylesheet" href="css/home.css">
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+        <style>
+
+            /* ================================================
+           HOME PAGE — Embedded CSS
+           Student 1 | home.html
+           ================================================ */
+
+            :root{
+            /*--- color palette ---*/
+            --c-bg: #f5f5f5;
+            --c-surface: #ffffff;
+            --c-primary: #2a7f8d;
+            --c-primary-d: #141414;
+            --c-primary-l: #a8d8b9;
+            --c-accent: #ffd166;
+            --c-accent-d: #ff7f50;
+            --c-accent-l: #f5f5f5;
+            --c-earth: #2b2b2b;
+            --c-sky: #4a90e2;
+            --c-danger: #ff7f50;
+            --c-mid: #a8d8b9;
+            --c-text: #141414;
+            --c-muted: #b7b9b7;
+            --c-border: #b7b9b7;
+            }
+
+
+
+
+            .hero{
+                color: #fff;
+                margin: -2.5rem -1.5rem 3rem;
+                padding: 5.5rem 1.5rem 5rem;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+                background: linear-gradient(135deg, #2a7f8d 0%, #4a90e2 100%);
+            }
+
+            .hero::after{
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                right: 0;
+                height: 60px;
+                background: var(--c-bg);
+                clip-path: ellipse(55% 100% at 50% 100%);
+            }
+
+            .hero-eyebrow{
+                display: inline-block;
+                border-radius: 50px;
+                padding: .28rem 1rem;
+                font-size: .76rem;
+                font-weight: 700;
+                letter-spacing: .14em;
+                text-transform: uppercase;
+                margin-bottom: 1.3rem;
+                color: var(--c-primary-d);
+                border: 1.5px solid var(--c-primary-d);
+            }
+
+            .hero h1{
+                color: black;
+                font-size: clamp(2.6rem,7vw,5rem);
+                margin-bottom: .9rem;
+            }
+
+            .hero h1 em{
+                font-style: normal;
+
+
+            }
+
+            .hero-btn{
+                display: inline-block;
+                padding: .62rem 1.4rem;
+                border: none;
+                border-radius: 10px;
+                font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+                box-shadow: 0 2px 10px rgba(0,0,0,.07);
+                font-weight: 700;
+                cursor: pointer;
+                text-decoration: none;
+                font-size: .92rem;
+                transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+                color: #141414;
+                background: #ffd166;
+            }
+
+            .hero-btn:hover{
+                text-decoration: none;
+                color: white;
+                background: #ff7f50;
+            }
+
+            #mission{
+                background: var(--c-surface);
+                border-radius: 12px;
+                padding: 3rem 2rem;
+                margin: 2rem auto;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            #mission h1{
+                color: var(--c-primary);
+                font-size: clamp(2rem, 5vw, 2.8rem);
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+
+            #mission p{
+                color: var(--c-text);
+                font-size: 1.1rem;
+                line-height: 1.8;
+                text-align: center;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            /*--- matter section ---*/
+            #matter{
+                background: var(--c-surface);
+                padding: 3rem 2rem;
+                margin: 2rem auto;
+                border-radius: 12px;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            #matter h1{
+                color: var(--c-primary);
+                font-size: clamp(2rem, 5vw, 2.8rem);
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+
+            #matter p{
+                color: var(--c-text);
+                font-size: 1.05rem;
+                line-height: 1.8;
+                margin-bottom: 1.2rem;
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            #matter ul{
+                list-style: none;
+                padding: 0;
+                max-width: 800px;
+                margin: 2rem auto 0;
+            }
+
+            #matter ul li{
+                color: var(--c-text);
+                font-size: 1.05rem;
+                padding: 0.8rem 0 0.8rem 2.5rem;
+                position: relative;
+                line-height: 1.6;
+            }
+
+            #matter ul li::before{
+                content: '🏙️';
+                position: absolute;
+                left: 0;
+                font-size: 1.3rem;
+            }
+
+            /*--- future section ---*/
+            #future{
+                background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-sky) 100%);
+                color: #fff;
+                padding: 3rem 2rem;
+                margin: 2rem auto;
+                text-align: center;
+                border-radius: 12px;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            }
+
+            #future h1{
+                color: #fff;
+                font-size: clamp(2rem, 5vw, 2.8rem);
+                margin-bottom: 1.5rem;
+            }
+
+            #future p{
+                color: rgba(255, 255, 255, 0.95);
+                font-size: 1.1rem;
+                line-height: 1.8;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            #future strong{
+                color: var(--c-accent);
+                font-weight: 700;
+                font-size: 1.15rem;
+            }
+
+            /*----responsive adjustments----*/
+            @media (max-width: 768px) {
+                .hero{
+                    margin: -1.5rem -1rem 2rem;
+                    padding: 4rem 1rem 3.5rem;
+                }
+
+                #mission,
+                #key {
+                    padding: 2rem 1rem;
+                    margin: 1.5rem 0;
+                }
+
+                #matter,
+                #future {
+                    margin-left: -1rem;
+                    margin-right: -1rem;
+                    padding: 2.5rem 1.5rem;
+                }
+
+                #matter ul{
+                    padding-left: 0;
+                }
+
+
+            }
+
+            .gallery{
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                flex-wrap: wrap;
+                padding: 80px;
+            }
+
+            .title1{
+                position: relative;
+                width: 300px;
+                height: 500px;
+                overflow: hidden;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                background-image: url('../Oasis/images/home/img1.png');
+                background-size: cover;
+                background-position: center;
+                transition: background-image 0.5s ease-in-out,
+                    transform 0.3s ease-in-out;
+            }
+
+            .title1:hover{
+                background-image: url('../Oasis/images/home/hover1.png');
+                transform: scale(1.1);
+                box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.3);
+            }
+
+            .title2{
+                position: relative;
+                width: 300px;
+                height: 500px;
+                overflow: hidden;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                background-image: url('../Oasis/images/home/img2.png');
+                background-size: cover;
+                background-position: center;
+                transition: background-image 0.5s ease-in-out,
+                    transform 0.3s ease-in-out;
+            }
+
+            .title2:hover{
+                background-image: url('../Oasis/images/home/hover2.png');
+                transform: scale(1.1);
+                box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.3);
+            }
+
+            .title3{
+                position: relative;
+                width: 300px;
+                height: 500px;
+                overflow: hidden;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                background-image: url('../Oasis/images/home/img3.png');
+                background-size: cover;
+                background-position: center;
+                transition: background-image 0.5s ease-in-out,
+                    transform 0.3s ease-in-out;
+            }
+
+            .title3:hover{
+                background-image: url('../Oasis/images/home/hover3.png');
+                transform: scale(1.1);
+                box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.3);
+            }
+
+        </style>
 
     </head>
     <body>
@@ -19,9 +314,8 @@
                 <nav aria-label="main-nav">
                     <ul>
                         <li><a href="home.html" class="active">Home</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="about us.html">About Us</a></li>
-                        <li><a href="Quiz.html">Quiz</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>                        
+                        <li><a href="ais.html">Simulator</a></li>
                         <li><a href="feedback.html">Feedback</a></li>
                         <li><a href="team.html">Team</a></li>
 
@@ -34,10 +328,14 @@
         <main>
             <section class="hero" aria-label="Hero intruduction">
                 <div class="hero-eyebrow">🌍 UN SDG 11 - Sustainable cities and communities</div>
-                <h1><em>CitiSphere</em></h1>
-                <p class="hero-subtitle" ><h2>Shaping Sustainable Cities for a Better Tomorrow</h2></p>
-                <p><h4>Welcome to CitiSphere, a platform dedicated to exploring the importance of sustainable cities and communities. Inspired by the United Nations' Sustainable Development Goal 11, CitiSphere highlights the challenges cities face today and the solutions that can create safer, greener, and more inclusive urban environments.</h4></p>
-                <p><h4>As urban populations continue to grow, sustainable planning and responsible development are essential for building cities that support both people and the planet.</h4></p>
+                <h1><em>CitiSphere</em></h1>                  
+                        
+                <h2 class="hero-subtitle">Shaping Sustainable Cities for a Better Tomorrow</h2>                
+                    
+                <h3>Welcome to CitiSphere, a platform dedicated to exploring the importance of sustainable cities and communities. Inspired by the United Nations' Sustainable Development Goal 11, CitiSphere highlights the challenges cities face today and the solutions that can create safer, greener, and more inclusive urban environments.</h3>
+                    
+                <h3>As urban populations continue to grow, sustainable planning and responsible development are essential for building cities that support both people and the planet.</h3>
+                    
                 <div>   
                     <a href="#mission" class="hero-btn">Explore Our Mission</a>
                 </div>
@@ -67,11 +365,11 @@
             
             <div class="content-links">
                 <div class="gallery" id="gallery">
-                    <a href="content_st1.html" class="title1">
+                    <a href="content_ST1.html" class="title1">
                     </a>
-                    <a href="content_st2.html" class="title2">
+                    <a href="content_ST2.html" class="title2">
                     </a>
-                    <a href="content_st3.html" class="title3" >
+                    <a href="content_ST3.html" class="title3" >
                     </a>
                 </div>
             </div>
@@ -86,20 +384,19 @@
             <div class="footer-inner">
                 <div>
                     <div class="brand"> CitiSphere - SDG 11</div>
-                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Student 1 remplate; Home Page</p>
+                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Bosilu w2181721; Home Page</p>
                 </div>
                 <nav class="footer-nav" aria-label="Footer navigation">
                     <a href="home.html">home</a>
-                    <a href="gallery.html">Gallery</a>
-                    <a href="about us.html">About Us</a>
-                    <a href="Quiz.html">Quiz</a>
+                    <a href="gallery.html">Gallery</a>                    
+                    <a href="ais.html">Simulator</a>
                     <a href="feedback.html">Feedback</a>
                     <a href="team.html">Team</a>
                 </nav>
                 <div class="footer-meta">
                     <a href="pageEditor_ST1.html">📄 Page Editor</a>
                     <a href="validation_ST1.html">✅ Validation</a>
-                    <a href="#" class="small">♿ Accessibility</a>
+                    <a href="pageEditor_ST1.html#home" class="small">♿ Accessibility</a>
                 </div>
             </div>
             <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>

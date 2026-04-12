@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere – Safe &amp; Resilient Cities</title>
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+         <style>
+        /* ================================================
+           CONTENT PAGE — Embedded CSS
+           Student 1 | content_st1.html
+           Topic: Inclusive Cities
+           Uses global.css variables throughout
+           ================================================ */
+
+        /* 1. Page background — uses global body wheat colour */
+        body {
+            background-color: var(--c-bg);
+        }
+
+        /* 2. Hero banner with background photo */
+        .content-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            animation: fadeDown 0.7s ease both;
+            background: url('../Oasis/images/hero-resilience.jpg') no-repeat center center/cover;
+        }
+
+        /* Dark overlay on hero image */
+        .content-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(42, 127, 141, 0.88) 0%,
+                rgba(42, 127, 141, 0.75) 50%,
+                rgba(30, 107, 74, 0.85) 100%);
+            z-index: 1;
+        }
+
+        /* Hero text above overlay */
+        .content-hero .hero-text {
+            position: relative;
+            z-index: 2;
+            padding: 3.5rem 2.5rem;
+        }
+
+        .content-hero .sec-label {
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--c-accent);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .content-hero h1 {
+            color: var(--c-surface);
+            margin-bottom: 0.8rem;
+        }
+
+        .content-hero p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0;
+        }
+
+        /* 3. Two column layout */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* 4. Sticky side navigation */
+        .side-nav {
+            position: sticky;
+            top: 90px;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 16px;
+            padding: 1.4rem;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.08);
+        }
+
+        .side-nav h4 {
+            color: var(--c-primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--c-primary-l);
+        }
+
+        .side-nav ul {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0;
+        }
+
+        .side-nav ul li {
+            padding: 0;
+            margin-bottom: 0.3rem;
+        }
+
+        .side-nav ul li a {
+            display: block;
+            padding: 0.45rem 0.7rem;
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .side-nav ul li a:hover {
+            background: var(--c-bg);
+            color: var(--c-primary);
+            text-decoration: none;
+        }
+
+        /* 5. Main content area */
+        .content-main {
+            min-width: 0;
+        }
+
+        /* 6. Each content section */
+        .content-section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 90px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .content-section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--c-primary);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--c-accent);
+            display: inline-block;
+        }
+
+        .content-section h3 {
+            color: var(--c-primary);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-section p {
+            color: var(--c-text);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        /* 7. Section images */
+        .section-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 32px rgba(42, 127, 141, 0.18);
+            border: 3px solid var(--c-primary-l);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: block;
+        }
+
+        .section-img:hover {
+            transform: scale(1.015);
+            box-shadow: 0 16px 48px rgba(42, 127, 141, 0.25);
+        }
+
+        /* 8. Image caption */
+        .img-caption {
+            text-align: center;
+            color: var(--c-muted);
+            font-size: 0.78rem;
+            margin-top: -0.8rem;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        /* 9. Info cards grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 14px;
+            padding: 1.3rem;
+            box-shadow: 0 2px 10px rgba(42, 127, 141, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(42, 127, 141, 0.15);
+        }
+
+        .info-card h4 {
+            color: var(--c-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            margin: 0;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 10. Highlight quote box */
+        .highlight-box {
+            background: var(--c-accent-l);
+            border-left: 5px solid var(--c-primary);
+            border-radius: 0 14px 14px 0;
+            padding: 1.3rem 1.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            color: var(--c-primary);
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 11. Action list */
+        .action-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 1rem 0;
+        }
+
+        .action-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.8rem 1rem !important;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--c-text);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .action-list li:hover {
+            background: var(--c-bg);
+            transform: translateX(4px);
+        }
+
+        .action-list li span.action-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* 12. Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: var(--c-primary);
+            border-radius: 14px;
+            padding: 1.3rem;
+            text-align: center;
+            color: var(--c-surface);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 13. Section divider */
+        .section-divider {
+            border: none;
+            border-top: 2px solid var(--c-primary-l);
+            margin: 3rem 0;
+        }
+
+        /* 14. Go to top button */
+        .go-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--c-primary);
+            color: var(--c-surface);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.35);
+            transition: background 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .go-top:hover {
+            background: var(--c-primary-d);
+            transform: translateY(-4px);
+            text-decoration: none;
+            color: var(--c-surface);
+        }
+
+        /* 15. Page load animations */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 16. Responsive */
+        @media (max-width: 900px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .side-nav {
+                position: static;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        </style>     
+    </head>
+
+    <body>
+
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Simulator</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Go to Top anchor -->
+            <div id="top"></div>
+
+            <!-- Hero Banner -->
+            <section class="content-hero" aria-labelledby="page-title">
+                <div class="hero-overlay" aria-hidden="true"></div>
+                <div class="hero-text">
+                    <div class="sec-label">📄 Student 2 · Content Page</div>
+                    <h1 id="page-title" class="heading-section">Safe &amp; Resilient Urban Areas</h1>
+                    <p class="hero-sub">How cities are building strength, safety, and solidarity for every citizen.</p>
+                </div>
+            </section>
+
+            <!-- ====== PAGE CONTENT ====== -->
+            <div class="content-wrapper">
+
+                <!-- Sticky Sidebar Navigation -->
+                <nav class="side-nav" aria-label="Table of contents">
+                    <h2>On This Page</h2>
+                    <ul>
+                        <li><a href="#disaster-prep">Disaster Prep</a></li>
+                        <li><a href="#safe-spaces"> Safe Spaces</a></li>
+                        <li><a href="#infrastructure">Infrastructure</a></li>
+                        <li><a href="#community">Community</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Main Content -->
+                <div class="content-main">
+
+                    <!-- ── Section 1 ── -->
+                    <article class="content-section" id="disaster-prep">
+                        <h2>🌊 Disaster Preparedness</h2>
+
+                        <p>Urban resilience begins long before a disaster strikes. Forward-thinking cities invest in multi-layered early-warning systems that can detect rising flood levels, extreme heat events, or seismic activity and alert residents within minutes. These systems integrate satellite data, IoT sensors embedded in drainage networks, and mobile-first alert apps to ensure no neighbourhood is left in the dark.</p>
+
+                        <figure class="content-figure">
+                            <img src="images/flood-defense.jpg"
+                                 alt="Modern urban flood barriers holding back a swollen river, protecting low-lying residential streets behind"
+                                 class="section-img">
+                            <figcaption class="img-caption">Figure 1 — Adaptive flood barriers protect densely built areas during extreme rainfall events.</figcaption>
+                        </figure>
+
+                        <h3>Emergency Corridors &amp; Evacuation Planning</h3>
+                        <p>Designing a city's road network with dedicated emergency corridors means that ambulances, fire engines, and relief convoys reach affected zones without gridlock. Cities in flood-prone regions—from Bangkok to Miami—are piloting elevated evacuation walkways and colour-coded route signage so that residents instinctively know where to go when sirens sound.</p>
+
+                        <h3>Upgrading Drainage for Climate Reality</h3>
+                        <p>Conventional drainage pipes were engineered for the rainfall patterns of the 20th century. Today's cities must retrofit their infrastructure with expanded underground retention tanks, permeable paving, and restored urban wetlands that act as natural sponges. A city that absorbs water rather than displacing it reduces flood damage dramatically and recharges groundwater supplies at the same time.</p>
+
+                        <div class="highlight-box">
+                            <p>"A city that invests in resilience before a disaster costs a fraction of what recovery demands after one."</p>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <span class="stat-number">90%</span>
+                                <span class="stat-label">of disasters are now climate-related</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">3×</span>
+                                <span class="stat-label">faster evacuation with planned corridors</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">60%</span>
+                                <span class="stat-label">flood damage reduced with modern drainage</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <hr class="section-divider">
+
+                    <!-- ── Section 2 ── -->
+                    <article class="content-section" id="safe-spaces">
+                        <h2>🌳 Safe Public Spaces</h2>
+
+                        <p>Safety is not merely the absence of crime or disaster—it is the presence of spaces where every person feels seen, comfortable, and free. Urban planners now use evidence-based design principles, sometimes called Crime Prevention Through Environmental Design (CPTED), to shape streets, parks, and squares that naturally discourage anti-social behaviour without creating an atmosphere of surveillance.</p>
+
+                        <figure class="content-figure">
+                            <img src="images/safe-park.jpg"
+                                 alt="A well-lit urban park at dusk with parents, children, and elderly people walking along wide, clearly visible paths"
+                                 class="section-img">
+                            <figcaption class="img-caption">Figure 2 — Well-lit parks with clear sight lines encourage use by all age groups at all hours.</figcaption>
+                        </figure>
+
+                        <h3>Lighting as a Social Tool</h3>
+                        <p>Strategic lighting transforms a threatening alley into a welcoming walkway. LED upgrades in public areas have been shown to reduce night-time street crime significantly in cities including New York, Bogotá, and Nairobi. Beyond security, warm, human-scale lighting encourages outdoor dining, evening markets, and community gathering—turning safety investment into economic opportunity.</p>
+
+                        <h3>Inclusive Design for Vulnerable Groups</h3>
+                        <p>A city that is safe for a wheelchair user, a lone woman walking at night, or a child playing unsupervised is safe for everyone. Inclusive design means wide, obstacle-free footpaths, audible crossing signals, gender-sensitive toilet facilities in parks, and clearly marked emergency call points at regular intervals. When the most vulnerable feel protected, the entire urban community benefits.</p>
+
+                        <div class="highlight-box">
+                            <p>"When public spaces work for the most vulnerable, they work better for everyone."</p>
+                        </div>
+                    </article>
+
+                    <hr class="section-divider">
+
+                    <!-- ── Section 3 ── -->
+                    <article class="content-section" id="infrastructure">
+                        <h2>🏗️ Climate-Ready Infrastructure</h2>
+
+                        <p>Buildings and utilities that cannot withstand tomorrow's climate are liabilities, not assets. Resilient infrastructure combines passive design strategies—thick walls, natural ventilation, shading—with active technologies like microgrids, solar panels, and smart-grid software that keeps power flowing even when the national grid fails. The goal is continuity of essential services no matter what the atmosphere throws at a city.</p>
+
+                        <figure class="content-figure">
+                            <img src="images/green-roof.jpg"
+                                 alt="A multi-storey commercial building featuring a lush green roof garden and rooftop solar panels in an urban environment"
+                                 class="section-img">
+                            <figcaption class="img-caption">Figure 3 — Green roofs reduce urban heat, insulate buildings, and manage stormwater simultaneously.</figcaption>
+                        </figure>
+
+                        <h3>Sustainable and Durable Materials</h3>
+                        <p>Choosing the right materials is a climate decision. Recycled steel, cross-laminated timber, and high-performance concrete made with lower-emission binders give new structures exceptional longevity while shrinking their carbon footprint. Many cities are also mandating that all new public buildings achieve net-zero energy certification, sending a clear signal to the construction industry about the direction of travel.</p>
+
+                        <h3>Flexible Power Grids &amp; Water Security</h3>
+                        <p>Distributed energy generation—community solar farms, rooftop panels, small wind turbines—reduces a city's dependency on centralised power stations that become single points of failure. Equally important is water security: cities in drought-prone regions are investing in greywater recycling systems, rainwater harvesting at the building scale, and desalination plants powered by renewable energy, ensuring taps never run dry during an extended dry spell.</p>
+
+                        <div class="highlight-box">
+                            <p>"Net-zero buildings aren't just an environmental choice — they are a financial one. They cost less to run and outlast conventional construction."</p>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <span class="stat-number">40%</span>
+                                <span class="stat-label">of global emissions come from buildings</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">50yr</span>
+                                <span class="stat-label">lifespan advantage of durable materials</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">£5</span>
+                                <span class="stat-label">returned per £1 invested in green infrastructure</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <hr class="section-divider">
+
+                    <!-- ── Section 4 ── -->
+                    <article class="content-section" id="community">
+                        <h2>🤝 Community Engagement</h2>
+
+                        <p>Infrastructure and policy can only do so much. The single most powerful factor in urban resilience is an informed, connected, and empowered community. When neighbours know each other's names, they check on the elderly during heatwaves, share food after floods, and organise clean-up crews before official services arrive. Social cohesion is not a soft metric—it saves lives.</p>
+
+                        <figure class="content-figure">
+                            <img src="images/community-meeting.jpg"
+                                 alt="A diverse group of residents gathered in a community hall, reviewing evacuation maps and safety plans together"
+                                 class="section-img">
+                            <figcaption class="img-caption">Figure 4 — Regular community planning meetings ensure local knowledge shapes emergency responses.</figcaption>
+                        </figure>
+
+                        <h3>Neighbourhood Emergency Networks</h3>
+                        <p>Structured neighbourhood networks—sometimes called Community Emergency Response Teams (CERTs)—train ordinary residents in first aid, search-and-rescue basics, and disaster communication. These volunteers bridge the critical gap between a disaster occurring and professional responders arriving. Cities with active CERT programmes consistently report better outcomes in the immediate aftermath of earthquakes, floods, and industrial accidents.</p>
+
+                        <h3>Education, Drills &amp; Digital Preparedness</h3>
+                        <p>Annual city-wide evacuation drills, school resilience curricula, and multilingual preparedness guides ensure that readiness is not limited to those who speak the dominant language or have access to broadband. Digital tools—offline-capable apps, SMS alert systems, community radio—extend the reach of preparedness education to every corner of a diverse urban population, leaving no one behind when it matters most.</p>
+
+                        <div class="highlight-box">
+                            <p>"The most resilient cities are not those with the tallest flood walls — they are those whose citizens know exactly what to do when the water rises."</p>
+                        </div>
+                    </article>
+
+                </div><!-- /content-main -->
+            </div><!-- /content-wrapper -->
+
+        </main>
+
+        <!-- Go to Top Button -->
+        <a href="#top" class="go-top" aria-label="Go back to top of page" title="Go to top">↑</a>
+
+        <footer>
+            <div class="footer-inner">
+                <div>
+                    <div class="brand">CitiSphere - SDG 11</div>
+                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Indumina w2181730; Content Page - Resilient Urban Areas</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">Home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageeditor_ST2.html">📄 Page Editor</a>
+                    <a href="validation_ST2.html">✅ Validation</a>
+                    <a href="pageEditor_ST2.html#content" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 CitiSphere · IIT · COSC011W</div>
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere</title>
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+
+        <style>
+        /* ================================================
+           CONTENT PAGE — Embedded CSS
+           Student 1 | content_st1.html
+           Topic: Inclusive Cities
+           Uses global.css variables throughout
+           ================================================ */
+
+        /* 1. Page background — uses global body wheat colour */
+        body {
+            background-color: var(--c-bg);
+        }
+
+        /* 2. Hero banner with background photo */
+        .content-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            animation: fadeDown 0.7s ease both;
+            background: url('../Oasis/images/content/hero.jpg') no-repeat center center/cover;
+        }
+
+        /* Dark overlay on hero image */
+        .content-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(42, 127, 141, 0.88) 0%,
+                rgba(42, 127, 141, 0.75) 50%,
+                rgba(30, 107, 74, 0.85) 100%);
+            z-index: 1;
+        }
+
+        /* Hero text above overlay */
+        .content-hero .hero-text {
+            position: relative;
+            z-index: 2;
+            padding: 3.5rem 2.5rem;
+        }
+
+        .content-hero .sec-label {
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--c-accent);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .content-hero h1 {
+            color: var(--c-surface);
+            margin-bottom: 0.8rem;
+        }
+
+        .content-hero p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0;
+        }
+
+        /* 3. Two column layout */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* 4. Sticky side navigation */
+        .side-nav {
+            position: sticky;
+            top: 90px;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 16px;
+            padding: 1.4rem;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.08);
+        }
+
+        .side-nav h4 {
+            color: var(--c-primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--c-primary-l);
+        }
+
+        .side-nav ul {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0;
+        }
+
+        .side-nav ul li {
+            padding: 0;
+            margin-bottom: 0.3rem;
+        }
+
+        .side-nav ul li a {
+            display: block;
+            padding: 0.45rem 0.7rem;
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .side-nav ul li a:hover {
+            background: var(--c-bg);
+            color: var(--c-primary);
+            text-decoration: none;
+        }
+
+        /* 5. Main content area */
+        .content-main {
+            min-width: 0;
+        }
+
+        /* 6. Each content section */
+        .content-section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 90px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .content-section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--c-primary);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--c-accent);
+            display: inline-block;
+        }
+
+        .content-section h3 {
+            color: var(--c-primary);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-section p {
+            color: var(--c-text);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        /* 7. Section images */
+        .section-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 32px rgba(42, 127, 141, 0.18);
+            border: 3px solid var(--c-primary-l);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: block;
+        }
+
+        .section-img:hover {
+            transform: scale(1.015);
+            box-shadow: 0 16px 48px rgba(42, 127, 141, 0.25);
+        }
+
+        /* 8. Image caption */
+        .img-caption {
+            text-align: center;
+            color: var(--c-muted);
+            font-size: 0.78rem;
+            margin-top: -0.8rem;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        /* 9. Info cards grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 14px;
+            padding: 1.3rem;
+            box-shadow: 0 2px 10px rgba(42, 127, 141, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(42, 127, 141, 0.15);
+        }
+
+        .info-card h4 {
+            color: var(--c-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            margin: 0;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 10. Highlight quote box */
+        .highlight-box {
+            background: var(--c-accent-l);
+            border-left: 5px solid var(--c-primary);
+            border-radius: 0 14px 14px 0;
+            padding: 1.3rem 1.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            color: var(--c-primary);
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 11. Action list */
+        .action-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 1rem 0;
+        }
+
+        .action-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.8rem 1rem !important;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--c-text);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .action-list li:hover {
+            background: var(--c-bg);
+            transform: translateX(4px);
+        }
+
+        .action-list li span.action-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* 12. Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: var(--c-primary);
+            border-radius: 14px;
+            padding: 1.3rem;
+            text-align: center;
+            color: var(--c-surface);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 13. Section divider */
+        .section-divider {
+            border: none;
+            border-top: 2px solid var(--c-primary-l);
+            margin: 3rem 0;
+        }
+
+        /* 14. Go to top button */
+        .go-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--c-primary);
+            color: var(--c-surface);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.35);
+            transition: background 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .go-top:hover {
+            background: var(--c-primary-d);
+            transform: translateY(-4px);
+            text-decoration: none;
+            color: var(--c-surface);
+        }
+
+        /* 15. Page load animations */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 16. Responsive */
+        @media (max-width: 900px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .side-nav {
+                position: static;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Simulator</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- GO TO TOP anchor -->
+            <div id="top"></div>
+
+            <!-- HERO BANNER -->
+            <section class="content-hero" aria-labelledby="page-title">
+                <div class="hero-overlay"></div>
+                <div class="hero-text">
+                    <div class="sec-label">📄 Student 1 · Content Page</div>
+                    <h1 id="page-title">Inclusive Cities</h1>
+                    <p>Exploring how inclusive urban design, participatory planning, and affordable housing can ensure no one is left behind under SDG 11.</p>
+                </div>
+            </section>
+
+            <!-- TWO COLUMN LAYOUT -->
+            <div class="content-wrapper">
+
+                <!-- SIDE NAVIGATION -->
+                <aside class="side-nav" aria-label="Page sections">
+                    <h2>📋 On This Page</h2>
+                    <ul>
+                        <li><a href="#intro">Introduction</a></li>
+                        <li><a href="#key-targets">Key Targets</a></li>
+                        <li><a href="#challenges">Challenges</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#Progress">Progress</a></li>
+                    </ul>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="content-main">
+
+                    <!-- SECTION 1: Introduction -->
+                    <section class="content-section" id="intro" aria-labelledby="intro-heading">
+
+                        <h2 id="intro-heading">🌍 Introduction</h2>
+
+                        <p>By 2050, 68% of the world's population—about 6.7 billion people—will reside in urban areas, up from 3.5 billion today, intensifying demands on housing and infrastructure. 
+                        SDG 11 targets ensuring access for all to adequate, safe, and affordable housing and basic services by 2030, alongside slum upgrading. In Sri Lanka, Colombo's urban population exceeds 2.3 million, with 10-15% in informal settlements needing inclusive upgrades. 
+                        This pillar emphasizes participatory planning, where communities co-design solutions to reduce inequality, as seen in global urbanization rates doubling since 1990.</p>
+
+                        <img src="../Oasis/images/content/pic1.jpeg" alt="intruduction" class="section-img">
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 2: Key Targets -->
+                    <section class="content-section" id="key-targets" aria-labelledby="key-targets-heading">
+
+                        <h2 id="key-targets-heading">🎯 Key Targets and Data</h2>
+
+                        <p>SDG 11.1 aims to provide universal access to housing, yet 2022 UN-Habitat data shows 1.1 billion slum dwellers worldwide, projected to hit 1.6 billion without action—25% of urban populations in developing regions. 
+                        Target 11.7 focuses on safe green spaces for women, children, elderly, and disabled; globally, only 20% of urban areas offer adequate public spaces, per WHO audits. 
+                        Colombo stats reveal 40% slum prevalence in some wards, with over 300,000 residents affected; national programs have delivered 500+ housing units since 2020, alongside 15% more parks. 
+                        Additional data: Asia hosts 60% of global slums, with housing deficits of 300 million units.</p>
+
+                        <img src="../Oasis/images/content/pic2.jpeg" alt="Key targets and Data" class="section-img">
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 3: Challenges -->
+                    <section class="content-section" id="challenges" aria-labelledby="challenges-heading">
+
+                        <h2 id="challenges-heading">⚠️ Challenges</h2>
+
+                        <p>Rapid urbanization outpaces supply, with 96% of slum growth in Asia and Africa; affordability gaps mean 1 in 3 urban residents spend over 30% income on housing, per World Bank 2024 reports. 
+                        Vulnerable groups face exclusion: women head 35% of poor households, migrants comprise 40% of informal settlers, and disabled access lags at 15% in low-income areas. 
+                        Climate migration adds 200 million urban poor by 2030, while land scarcity drives evictions—Sri Lanka saw 20,000 displacements from 2020-2025 due to development pressures.</p>
+
+                        <img src="../Oasis/images/content/pic3.jpeg" alt="Challenges" class="section-img">
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 4: Solutions -->
+                    <section class="content-section" id="solutions" aria-labelledby="solutions-heading">
+
+                        <h2 id="solutions-heading">💡 Solutions and Examples</h2>
+
+                        <p>Community-led housing like Singapore's HDB model houses 80% of residents affordably through subsidies and quotas. 
+                        In Sri Lanka, the Million Houses Program upgraded 100,000+ units since 1980s revival, integrating solar power and sanitation. 
+                        Inclusive designs add ramps, childcare centers, and mixed-income blocks, boosting equity by 25% in pilots like Medellín, Colombia. 
+                        Global successes include Bogotá's 70% public space increase via transit-oriented development, cutting exclusion by 30%.</p>
+
+                        <img src="../Oasis/images/content/pic4.jpeg" alt="Solutions and Examples" class="section-img">
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 5: Progress -->
+                    <section class="content-section" id="Progress" aria-labelledby="progress-heading">
+
+                        <h2 id="progress-heading">📊 Progress Metrics</h2>
+
+                        <p>2024 UN reports show 24% improvement in global housing access since 2015, but Asia lags at 15% with 18% slum reduction needed annually. 
+                        Track via indicators like slum population ratio (target less than 10% reduction), housing affordability index (aim 20% income cap), and public space per capita (9m² minimum). 
+                        Colombo achieved 12% slum decline since 2020, per local metrics, with digital dashboards monitoring real-time equity gains.</p>
+
+                        <img src="../Oasis/images/content/pic5.jpeg" alt="Progress" class="section-img">
+
+                    </section>
+
+                </div><!-- /content-main -->
+            </div><!-- /content-wrapper -->
+
+        </main>
+
+        <!-- GO TO TOP BUTTON -->
+        <a href="#top" class="go-top" aria-label="Go back to top of page" title="Go to top">↑</a>
+
+        <footer>
+            <div class="footer-inner">
+                <div><div class="brand"> CitiSphere - SDG 11</div><p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Bosilu w2181721; Content Page - Inclusive Cities</p></div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html" class="active">home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageeditor_ST1.html">📄 Page Editor</a>
+                    <a href="validation_ST1.html">✅ Validation</a>
+                    <a href="pageEditor_ST1.html#content" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>
+        </footer>
+
+    </body>
+</html>

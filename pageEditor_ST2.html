@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor Student - provide your student name</title>
+    <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+    <link rel="stylesheet" href="css/Style.css">
+    <link rel="stylesheet" href="css/pageEditor_validator.css"> <!-- External CSS link -->
+
+</head>
+<body>
+
+    <header id="top">
+        <div class="nav-top">
+            <a href="home.html" class="logo" aria-label="CitiSphere home">
+                <div class="logo-mark" aria-hidden="true">🏢</div>
+                <div class="logo-name">CitiSphere</div>
+            </a>
+            <nav aria-label="main-nav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="ais.html">Simulator</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+    <section class="stud">
+        <h2>K.A.M.B.Indumina, Oasis, Student 2</h2>
+    </section>
+
+    <div class="container">
+        <!-- Main content area -->
+        <main>
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section>
+                <h2 id="splash">Splash Screen</h2>
+    
+                    <h3>Technical Description</h3>
+                        <p>The splash screen serves as an engaging entry point to the site, utilizing modern CSS layout techniques. The overall structure relies on CSS Flexbox (`display: flex`, `align-items: center`, `justify-content: center`) applied to the `body` to perfectly center the content both vertically and horizontally across the full viewport height (`100vh`). The aesthetic features a full-screen background image (`background-size: cover`) overlaid with a custom translucent dark container (`background: rgba(0, 0, 0, 0.7)`) to ensure the white text pops clearly. A custom loading indicator was built from scratch using pure CSS borders and a `@keyframes spin` animation rule. The page logic features an automatic 4-second redirect to the home page, alongside an interactive "Skip" button powered by JavaScript (`window.location.href`). The development of this page was a great learning experience, combining brainstorming with my teammates, following YouTube tutorials for the CSS animations, researching documentation via Google, and using a slight assist from AI for minor syntax troubleshooting.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility on the splash screen focuses heavily on user control and visual clarity. The dark, translucent overlay behind the main content guarantees a very high contrast ratio for the white text and the team's primary teal (`#2a7f8d`) skip button, ensuring readability for users with low vision. Crucially, providing a manual "Skip" button allows users to bypass the 4-second automatic redirect and the spinning CSS animation. This is a vital accessibility feature for users who may experience motion sensitivity or who simply prefer to control their own navigation pacing rather than relying on timed events. Furthermore, the button uses standard HTML semantic tags, meaning it is inherently keyboard accessible, allowing users to use the `Tab` key to focus the button and `Enter` to activate it.</p>
+
+                    <h3>Link to the validation page</h3> 
+                        <p><a href="validation_ST2.html#splashVal">Splash Screen validation report</a></p> 
+
+                    <h3>Link to the page</h3>
+                        <p><a href="splash.html">Splash Screen</a></p>
+            </section>
+            <section>
+                <h2 id="ais">Action Impact Simulator Page</h2>
+    
+                    <h3>Technical Description</h3>
+                        <p>The Action Impact Simulator (AIS) page implements an interactive, gamified scoring system using semantic HTML, embedded CSS for component-specific styling, and vanilla JavaScript for state management and DOM manipulation. The layout utilizes CSS Grid with <code>grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))</code> to create a responsive, fluid grid for the action cards without requiring media queries. The cards feature smooth CSS transitions (<code>transform 0.28s ease</code>, <code>box-shadow</code>) for hover states, while the selected state is managed by a dynamically toggled <code>.selected</code> class that applies a distinct border and background using the team's custom color variables (e.g., <code>var(--c-primary)</code>) defined in the global stylesheet. 
+                           The JavaScript engine (<code>ais.js</code>) employs the event delegation pattern, attaching a single event listener to the parent grid container and using the <code>closest()</code> method to identify clicked cards. This approach optimizes memory and performance. When a card is activated, the script iterates through all elements with the <code>.selected</code> class, parses their custom <code>data-points</code> attributes using <code>parseInt()</code>, and calculates a running total. This total drives a multi-tier logic system (None, Low, Medium, High) that dynamically updates the DOM's text content, swaps CSS color modifier classes on the impact label, and programmatically alters the page's background via <code>document.body.style.backgroundImage</code> to provide immediate, full-screen visual feedback based on the user's score.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility is deeply integrated into the simulator's core mechanics to ensure an equitable experience for all users. Because the action cards are fundamentally interactive <code>div</code> elements rather than standard form inputs, they are augmented with WAI-ARIA attributes: <code>role="button"</code> to define their interactive nature, and <code>tabindex="0"</code> to place them in the document's sequential focus navigation order. Each card also features a descriptive <code>aria-label</code> (e.g., "Ditch the Car – 4 points") to provide immediate context to screen readers. 
+                           State changes are communicated to assistive technologies in real-time. When a card is toggled, JavaScript dynamically updates its <code>aria-pressed</code> attribute between "true" and "false", mirroring the visual <code>.selected</code> class. The Results Area acts as an ARIA live region (<code>aria-live="polite" aria-atomic="true"</code>), ensuring that screen readers announce the updated impact score and level every time the user makes a selection, without interrupting their current task. Keyboard accessibility is fully supported through a dedicated <code>keydown</code> event listener that listens for both the "Enter" and "Space" keys, actively preventing the default spacebar scrolling behavior (<code>event.preventDefault()</code>) and programmatically triggering the click logic, ensuring keyboard users have the exact same functional capabilities as mouse users.</p>
+
+                    <h3>Link to the validation page</h3> 
+                        <p><a href="validation_ST2.html#aisVal">Action Impact Simulator validation report</a></p> 
+
+                    <h3>Link to the page</h3>
+                        <p><a href="ais.html">Action Impact Simulator</a></p>
+            </section>
+
+            <section>
+                <h2 id="content">Content Page</h2>
+    
+                    <h3>Technical Description</h3>
+                        <p>The content page (Safe & Resilient Urban Areas) implements a clean, modern article layout driven entirely by semantic HTML5 and advanced CSS, without the need for JavaScript. The structural foundation relies on a CSS Grid layout (<code>display: grid; grid-template-columns: 220px 1fr</code>) applied to the <code>.content-wrapper</code>, creating a robust two-column design that perfectly aligns a fixed-width sidebar alongside a flexible main article area. The sidebar utilizes <code>position: sticky; top: 90px</code> to remain persistently visible as the user scrolls, providing a convenient "On This Page" navigation experience. The main content is divided into semantic <code>&lt;article&gt;</code> blocks, each given a specific <code>id</code> that matches the sidebar's anchor links (e.g., <code>href="#disaster-prep"</code>), enabling smooth internal navigation. The page also features a custom "Go to Top" button that stays anchored to the bottom right of the viewport using <code>position: fixed</code>. For data visualization, a <code>.stats-row</code> component uses Flexbox (<code>display: flex; gap: 1rem</code>) to align three equal-width <code>.stat-box</code> elements side-by-side, which stack vertically via a media query (<code>@media (max-width: 900px)</code>) on smaller screens. The visual design strictly adheres to the team's branding, utilizing variables from <code>global.css</code> to apply teal borders, light teal highlight boxes, and amber typography accents.</p> 
+
+                    <h3>Accessibility</h3>
+                        <p>Accessibility is a core feature of the content page, beginning with a strict adherence to semantic HTML. The page uses proper structural tags including <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code>, allowing screen readers to easily understand the document outline. The heading hierarchy is logically structured, starting with a single <code>&lt;h1&gt;</code> for the page title, followed by <code>&lt;h2&gt;</code> tags for major article sections, and <code>&lt;h3&gt;</code> tags for sub-topics. To aid navigation, ARIA labels are used strategically: the hero section uses <code>aria-labelledby="page-title"</code> to explicitly link the visual banner to the main <code>&lt;h1&gt;</code>, and the sidebar navigation uses <code>aria-label="Table of contents"</code> to clarify its purpose. Visual accessibility is maintained through high color contrast, specifically ensuring that dark text (<code>#333333</code>) remains legible against the light grey background (<code>#f5f5f5</code>), while the white text inside the teal statistic boxes passes WCAG contrast checks. Furthermore, all images are housed within semantic <code>&lt;figure&gt;</code> tags and paired with <code>&lt;figcaption&gt;</code> elements, ensuring that the visual context is explicitly described to assistive technologies via detailed <code>alt</code> attributes. Finally, the "Go to Top" button includes both an <code>aria-label</code> and a <code>title</code> attribute to ensure its function is completely clear to users navigating via keyboard or screen reader.</p>
+
+                    <h3>Link to the validation page</h3> 
+                        <p><a href="validation_ST2.html#contentVal">Content Page validation report</a></p> 
+
+                    <h3>Link to the page</h3>
+                        <p><a href="content_ST2.html">Content Page (Resilience)</a></p>
+            </section>
+
+            <section>
+                <h2 id="challenge">Challenges and Lessons Learned</h2>
+    
+                    <p>Developing the Action Impact Simulator (AIS) and the Splash Screen presented several unique technical challenges, particularly regarding state management, CSS scope constraints, and cross-page visual consistency. A primary challenge in the AIS was the strict requirement to embed the styling directly within the HTML <code>&lt;style&gt;</code> tag while still adhering to the team’s global aesthetic. Initially, hardcoding hex values caused synchronization issues when the team updated the main color palette. This was resolved by dynamically linking the embedded CSS to the custom properties defined in <code>global.css</code> (e.g., <code>var(--c-primary)</code> and <code>var(--c-surface)</code>). This taught a valuable lesson in CSS architecture: embedded styles can still inherit and utilize global variables, ensuring modularity even when forced into a single-file constraint.</p>
+
+                    <p>Another significant hurdle was managing the interactive logic for the AIS cards. Attaching individual event listeners to each of the six action cards resulted in redundant code and potential memory bloat. Through research and iteration, the solution was to implement the <strong>Event Delegation</strong> pattern in <code>ais.js</code>. By attaching a single <code>click</code> listener to the parent grid container and utilizing the <code>event.target.closest('.ais-card')</code> method, the script efficiently identified which card was activated. Furthermore, extracting the score values required parsing custom HTML5 data attributes (<code>data-points</code>) from strings into integers using <code>parseInt()</code> before injecting them into the DOM's running total. This process highlighted the importance of keeping state data directly tied to the DOM elements for simpler data retrieval.</p>
+
+                    <p>Finally, the Splash Screen presented an accessibility challenge regarding user control. The initial implementation relied solely on a <code>&lt;meta http-equiv="refresh" content="4;url=home.html"&gt;</code> tag to automatically redirect users after the intro animation. However, forced time-outs can be frustrating or disorienting for some users. To resolve this, a manual "Skip Intro" button was engineered using JavaScript's <code>window.location.href</code> property, giving control back to the user while still preserving the automatic fallback. Overcoming these hurdles provided deep, practical insights into the intersection of user experience (UX), responsive logic, and maintaining clean, scalable code within a collaborative team environment.</p> 
+            </section>
+
+            <section>
+                <h2 id="compliance"> Compliance</h2>
+                    <p>According to the janet compliance copyright laws have been assured as the images used in the above pages are referenced and attributed to, moreover, the accessibility measures have been assured (for instance alt text), and other such minor laws have been assured.</p> 
+
+                    
+            </section>
+
+            <section>
+                <h2 id="compliance"> Group Meetings and Individual Contribution Log</h2>
+                    
+                        <table >
+    
+                            <thead>
+                                <tr>
+                                    <th colspan="6">Group Meetings and Contribution Log</th>
+                                </tr>
+                                <tr>
+                                    <th>Meeting</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Format</th>
+                                    <th>Objective</th>
+                                    <th>Attended</th>
+                                    <th>Your Individual Contribution</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>4 Feb 2026</td>
+                                    <td>Face-to-face</td>
+                                    <td>discussed the theme and the SDG goal</td>
+                                    <td>Yes</td>
+                                    <td>we agreed to take the SDG goal 11 sustainable cities and communities</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>2</td>
+                                    <td>5 Feb 2026</td>
+                                    <td>Online</td>
+                                    <td>talked about the roles and a name for the web page</td>
+                                    <td>Yes</td>
+                                    <td>we agreed on the name 'CitiSphere' and i took the role of the student 2 to complete the splash screen and the AIS section</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>3</td>
+                                    <td>20 Feb 2026</td>
+                                    <td>Hybrid</td>
+                                    <td>Progress review</td>
+                                    <td>Yes</td>
+                                    <td>we reviewed the color palette and decided to change it and I decided to change the background image of the splash screen to match the new color palette </td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>4</td>
+                                    <td>2 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Progress review and the content page detail</td>
+                                    <td>Yes</td>
+                                    <td>Reviewed the team's overall progress and discussed potential technical issues to watch out for as we continue development.</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>5</td>
+                                    <td>24 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Final Web progress review</td>
+                                    <td>Yes</td>
+                                    <td>Walked through the final designs for all the web pages together, and synced up on what needs to go into our Page Editor and Validation files</td>
+                                </tr>
+                        
+                                <tr>
+                                    <td>6</td>
+                                    <td>25 Mar 2026</td>
+                                    <td>Online</td>
+                                    <td>Web page finalisation</td>
+                                    <td>Yes</td>
+                                    <td>Put everyone's pages together to create the final working website, and had a team discussion about what we need to include in the Page Editor and Validation pages.</td>
+                                </tr>
+                        
+                            </tbody>
+                        
+                        </table>
+                    
+            </section>
+
+            <section>
+                <h2 id="ref">References</h2>
+                <br><br>
+                <ul class="ref">
+                    <li>Bandara, I. (2026). [Background image for Splash Screen depicting a sustainable eco-city] [AI-generated image using Canva AI].</li>
+                    <li>Bandara, I. (2026). [Six action card images for the Action Impact Simulator depicting sustainable daily habits] [AI-generated images using Canva AI].</li>
+                    <li>Bandara, I. (2026). [Three dynamic background images for the Action Impact Simulator showing low, medium, and high impact cities] [AI-generated images using Canva AI].</li>
+                    <li>Bandara, I. (2026). [Hero banner and article images for the Safe &amp; Resilient Urban Areas content page] [AI-generated images using Canva AI].</li>
+                    <li>United Nations. (n.d.). Goal 11: Make cities inclusive, safe, resilient and sustainable. <a href="https://sdgs.un.org/goals/goal11">https://sdgs.un.org/goals/goal11</a></li>
+                    <li>World Bank. (2024). Urban development overview. <a href="https://www.worldbank.org/en/topic/urbandevelopment">https://www.worldbank.org/en/topic/urbandevelopment</a></li>
+                    <li>United Nations Human Settlements Programme. (2022). World cities report 2022. <a href="https://unhabitat.org">https://unhabitat.org</a></li>
+                </ul>
+            </section>
+
+            <p class="top"><a href="#">Go top</a></p>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3>Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <li>Student 2</li>
+                <ul>
+                    <li><a href="#splash">Splash Screen </a></li>
+                    <li><a href="#ais">AIS</a></li>
+                    <li><a href="#content">Content page</a></li>
+                </ul>
+                
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="brand"> CitiSphere - SDG 11</div>
+                <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Indumina w2181730; Page Editor page</p>
+            </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+            <div class="footer-meta">
+                    <a href="pageEditor_ST2.html">📄 Page Editor</a>
+                    <a href="validation_ST2.html">✅ Validation</a>
+                    <a href="#" class="small">♿ Accessibility</a>
+            </div>
+        </div>
+        <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>
+        
+    </footer>
+</body>
+</html>

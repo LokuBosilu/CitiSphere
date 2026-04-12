@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CitiSphere - Sustainable Transport & Planning</title>
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
+
+        <style>
+        /* ================================================
+           CONTENT PAGE — Embedded CSS
+           Student 3 | content_st3.html
+           Topic: Sustainable Transport & Planning
+           Uses global.css variables throughout
+           ================================================ */
+
+        /* 1. Page background — uses global body wheat colour */
+        body {
+            background-color: var(--c-bg);
+        }
+
+        /* 2. Hero banner with background photo */
+        .content-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            animation: fadeDown 0.7s ease both;
+            background: url(../Oasis/images/citi.jpeg);
+        }
+
+        /* Hero background image */
+        .content-hero .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+        }
+
+        /* Dark overlay on hero image */
+        .content-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(42, 127, 141, 0.88) 0%,
+                rgba(42, 127, 141, 0.75) 50%,
+                rgba(30, 107, 74, 0.85) 100%);
+            z-index: 1;
+        }
+
+        /* Hero text above overlay */
+        .content-hero .hero-text {
+            position: relative;
+            z-index: 2;
+            padding: 3.5rem 2.5rem;
+        }
+
+        .content-hero .sec-label {
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--c-accent);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .content-hero h1 {
+            color: var(--c-surface);
+            margin-bottom: 0.8rem;
+        }
+
+        .content-hero p {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0;
+        }
+
+        /* 3. Two column layout */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* 4. Sticky side navigation */
+        .side-nav {
+            position: sticky;
+            top: 90px;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 16px;
+            padding: 1.4rem;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.08);
+        }
+
+        .side-nav h4 {
+            color: var(--c-primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--c-primary-l);
+        }
+
+        .side-nav ul {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 0;
+        }
+
+        .side-nav ul li {
+            padding: 0;
+            margin-bottom: 0.3rem;
+        }
+
+        .side-nav ul li a {
+            display: block;
+            padding: 0.45rem 0.7rem;
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .side-nav ul li a:hover {
+            background: var(--c-bg);
+            color: var(--c-primary);
+            text-decoration: none;
+        }
+
+        /* 5. Main content area */
+        .content-main {
+            min-width: 0;
+        }
+
+        /* 6. Each content section */
+        .content-section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 90px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .content-section h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--c-primary);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--c-accent);
+            display: inline-block;
+        }
+
+        .content-section h3 {
+            color: var(--c-primary);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-section p {
+            color: var(--c-text);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        /* 7. Section images */
+        .section-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 32px rgba(42, 127, 141, 0.18);
+            border: 3px solid var(--c-primary-l);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: block;
+        }
+
+        .section-img:hover {
+            transform: scale(1.015);
+            box-shadow: 0 16px 48px rgba(42, 127, 141, 0.25);
+        }
+
+        /* 8. Image caption */
+        .img-caption {
+            text-align: center;
+            color: var(--c-muted);
+            font-size: 0.78rem;
+            margin-top: -0.8rem;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        /* 9. Info cards grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 14px;
+            padding: 1.3rem;
+            box-shadow: 0 2px 10px rgba(42, 127, 141, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(42, 127, 141, 0.15);
+        }
+
+        .info-card h4 {
+            color: var(--c-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: var(--c-muted);
+            font-size: 0.83rem;
+            margin: 0;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 10. Highlight quote box */
+        .highlight-box {
+            background: var(--c-accent-l);
+            border-left: 5px solid var(--c-primary);
+            border-radius: 0 14px 14px 0;
+            padding: 1.3rem 1.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            color: var(--c-primary);
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* 11. Action list */
+        .action-list {
+            list-style: none !important;
+            padding: 0 !important;
+            margin: 1rem 0;
+        }
+
+        .action-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.8rem 1rem !important;
+            background: var(--c-surface);
+            border: 1px solid var(--c-primary-l);
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--c-text);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .action-list li:hover {
+            background: var(--c-bg);
+            transform: translateX(4px);
+        }
+
+        .action-list li span.action-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* 12. Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: var(--c-primary);
+            border-radius: 14px;
+            padding: 1.3rem;
+            text-align: center;
+            color: var(--c-surface);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--c-accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 13. Section divider */
+        .section-divider {
+            border: none;
+            border-top: 2px solid var(--c-primary-l);
+            margin: 3rem 0;
+        }
+
+        /* 14. Go to top button */
+        .go-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--c-primary);
+            color: var(--c-surface);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(42, 127, 141, 0.35);
+            transition: background 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .go-top:hover {
+            background: var(--c-primary-d);
+            transform: translateY(-4px);
+            text-decoration: none;
+            color: var(--c-surface);
+        }
+
+        /* 15. Page load animations */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 16. Responsive */
+        @media (max-width: 900px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .side-nav {
+                position: static;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+
+        <!-- =============================================
+             HEADER — shared template, do not change
+             ============================================= -->
+        <header>
+            <div class="nav-top">
+                <a href="home.html" class="logo" aria-label="CitiSphere home">
+                    <div class="logo-mark" aria-hidden="true">🏢</div>
+                    <div class="logo-name">CitiSphere</div>
+                </a>
+                <nav aria-label="main-nav">
+                    <ul>
+                        <li><a href="home.html" class="active">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">Simulator</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- GO TO TOP anchor -->
+            <div id="top"></div>
+
+            <!-- HERO BANNER with background photo -->
+            <section class="content-hero" aria-labelledby="page-title">                
+                <div class="hero-overlay"></div>
+                <div class="hero-text">
+                    <div class="sec-label">📄 Student 3 · Content Page</div>
+                    <h1 id="page-title">Sustainable Transport &amp; Urban Planning</h1>
+                    <p>Exploring how smarter transport systems and thoughtful city planning can create cleaner, fairer, and more connected communities under SDG 11.</p>
+                </div>
+            </section>
+
+            <!-- TWO COLUMN LAYOUT -->
+            <div class="content-wrapper">
+
+                <!-- SIDE NAVIGATION -->
+                <aside class="side-nav" aria-label="Page sections">
+                    <h2>📋 On This Page</h2>
+                    <ul>
+                        <li><a href="#intro">Introduction</a></li>
+                        <li><a href="#public-transport">Public Transport</a></li>
+                        <li><a href="#cycling">Cycling</a></li>
+                        <li><a href="#walking">Walkable Cities</a></li>
+                        <li><a href="#rail">Rail &amp; Metro</a></li>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#actions">Take Action</a></li>
+                    </ul>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="content-main">
+
+                    <!-- SECTION 1: Introduction -->
+                    <section class="content-section" id="intro"
+                             aria-labelledby="intro-heading">
+
+                        <h2 id="intro-heading">🌍 Introduction</h2>
+
+                        <p>Sustainable transport is one of the most powerful tools we have for building better cities. The way people move around urban areas has a direct impact on air quality, climate change, public health, and social equality. Cities that invest in clean, affordable, and accessible transport systems create environments where everyone can thrive.</p>
+
+                        <img src="../Oasis/images/images.jpeg"
+                             alt="Urban planning map showing sustainable city street layout with trees and pedestrian zones"
+                             class="section-img">
+                        <p class="img-caption">Figure 1 — Urban planning layout for sustainable city streets</p>
+
+                        <p>Urban planning is the process by which cities are designed and organised. Good planning ensures that homes, workplaces, schools, shops, and green spaces are positioned so that people can reach them easily and safely — ideally without needing a car at all. When transport and planning work together, cities become more liveable, more equal, and more sustainable.</p>
+
+                        <div class="highlight-box">
+                            <p>"By 2050, nearly 70% of the world's population will live in cities. How we design transport in those cities will define the quality of life for billions of people."</p>
+                        </div>
+
+                        <p>SDG 11 — Sustainable Cities and Communities — calls for safe, affordable, accessible and sustainable transport systems for all. This includes improving road safety, expanding public transport, and giving special attention to those with disabilities, women, children, and older persons.</p>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <span class="stat-number">23%</span>
+                                <span class="stat-label">of global CO₂ emissions come from transport</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">1B+</span>
+                                <span class="stat-label">people lack access to adequate transport</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">SDG 11</span>
+                                <span class="stat-label">Target 11.2 — Safe transport for all by 2030</span>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 2: Public Transport -->
+                    <section class="content-section" id="public-transport"
+                             aria-labelledby="bus-heading">
+
+                        <h2 id="bus-heading">🚌 Public Transport</h2>
+
+                        <p>Public transport is the backbone of any sustainable city. Buses, trams, and shared vehicles reduce the number of private cars on the road, cutting traffic congestion and air pollution. When designed well, public transport connects communities, reduces inequality, and opens up economic opportunities for everyone.</p>
+
+                        <img src="images/bus.avif"
+                             alt="A city bus travelling along a sustainable urban transport route"
+                             class="section-img">
+                        <p class="img-caption">Figure 2 — Sustainable city bus on an urban transport route</p>
+
+                        <h3>Why Public Transport Matters</h3>
+                        <p>A single fully loaded bus can replace up to 40 private cars on the road. This dramatically reduces carbon emissions, road congestion, and the demand for parking spaces in city centres. Cities with strong bus networks also see lower rates of road accidents and better air quality for residents. For students, affordable bus passes make getting to university accessible without needing a car.</p>
+
+                        <p>Electric and hydrogen-powered buses are now being introduced in cities around the world, making public transport even greener. When combined with real-time tracking apps, frequent timetables, and comfortable facilities, buses become the preferred choice for millions of daily commuters.</p>
+
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <span class="info-icon">♻️</span>
+                                <h4>Lower Emissions</h4>
+                                <p>Public buses produce up to 80% fewer emissions per passenger than single-occupancy cars, dramatically cutting urban air pollution.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">💰</span>
+                                <h4>Affordable Travel</h4>
+                                <p>Bus networks provide low-cost travel options, especially important for students and low-income communities who cannot afford private cars.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">🤝</span>
+                                <h4>Social Inclusion</h4>
+                                <p>Accessible buses connect isolated communities to jobs, schools, healthcare, and services, reducing social and economic inequality.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">🏙️</span>
+                                <h4>Less Congestion</h4>
+                                <p>More people using public transport means fewer cars, less traffic, and cleaner, quieter, more pleasant streets for everyone.</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 3: Cycling -->
+                    <section class="content-section" id="cycling"
+                             aria-labelledby="cycling-heading">
+
+                        <h2 id="cycling-heading">🚲 Cycling Infrastructure</h2>
+
+                        <p>Cycling is one of the cleanest, healthiest, and most cost-effective ways to travel short distances in cities. When cities invest in dedicated cycling infrastructure — protected bike lanes, bike-sharing schemes, and secure parking — cycling becomes a safe and attractive option for everyday journeys.</p>
+
+                        <img src="images/cycling.avif"
+                             alt="Cyclists riding on a protected urban cycling lane in the city"
+                             class="section-img">
+                        <p class="img-caption">Figure 3 — Protected cycling lane in a sustainable urban environment</p>
+
+                        <h3>Building Cycling-Friendly Cities</h3>
+                        <p>Countries like the Netherlands and Denmark have shown that when cities prioritise cycling infrastructure, cycling rates rise dramatically. In these countries, cycling is not just for sport or leisure — it is the primary way millions of people travel to work, school, and shops every single day. The key difference is safe, dedicated infrastructure that separates cyclists from motor traffic.</p>
+
+                        <p>Protected lanes physically separated from traffic, clear signage, and integration with public transport create a complete cycling network that people of all ages and abilities can use confidently. Bike-sharing schemes in cities like London, Paris, and Singapore have made cycling accessible even to those who do not own a bicycle.</p>
+
+                        <div class="highlight-box">
+                            <p>"In Amsterdam, over 63% of residents cycle daily. Safe infrastructure is the single biggest factor in cycling uptake — not culture, not weather, but safe roads."</p>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <span class="info-icon">🌱</span>
+                                <h4>Zero Emissions</h4>
+                                <p>Cycling produces no direct carbon emissions, making it one of the most sustainable transport options for short urban journeys.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">❤️</span>
+                                <h4>Health Benefits</h4>
+                                <p>Regular cycling reduces the risk of heart disease, obesity, and mental health issues, saving healthcare systems billions annually.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">💸</span>
+                                <h4>Cost Saving</h4>
+                                <p>Cycling costs almost nothing compared to owning a car. Students save thousands per year by cycling instead of driving.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">⏱️</span>
+                                <h4>Faster in Cities</h4>
+                                <p>In congested city centres, cycling is often faster than driving, especially for journeys under 5km.</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 4: Walking -->
+                    <section class="content-section" id="walking"
+                             aria-labelledby="walking-heading">
+
+                        <h2 id="walking-heading">🚶 Walkable Cities</h2>
+
+                        <p>Walkability is a measure of how friendly a city is to walking. Walkable cities have wide pavements, safe pedestrian crossings, shade trees, public seating, and destinations close enough to reach on foot. When cities are designed for people rather than cars, walking becomes a natural and enjoyable part of daily life.</p>
+
+                        <img src="images/walking.avif"
+                             alt="Pedestrians walking along a wide tree-lined city walkway"
+                             class="section-img">
+                        <p class="img-caption">Figure 4 — Pedestrian-friendly walkway in a sustainable city</p>
+
+                        <h3>What Makes a City Walkable?</h3>
+                        <p>A truly walkable city puts the pedestrian experience at the centre of planning decisions. This means short blocks, mixed-use development where homes, shops, and offices sit side by side, and public spaces that feel safe and welcoming at all hours. Studies consistently show that walkable neighbourhoods have stronger local economies, healthier residents, and lower crime rates.</p>
+
+                        <p>The 15-minute city concept — where all essential services can be reached within a 15-minute walk from home — is being adopted by cities like Paris and Melbourne as a guiding principle for urban planning. This approach reduces car dependency, strengthens communities, and improves quality of life for all residents.</p>
+
+                        <ul class="action-list" aria-label="Key features of walkable cities">
+                            <li>
+                                <span class="action-icon">🛤️</span>
+                                Wide, unobstructed pavements accessible for wheelchairs, pushchairs, and mobility aids
+                            </li>
+                            <li>
+                                <span class="action-icon">🚦</span>
+                                Safe, well-timed pedestrian crossings at regular intervals on every major road
+                            </li>
+                            <li>
+                                <span class="action-icon">🌳</span>
+                                Street trees and greenery to provide shade, improve air quality, and create pleasant environments
+                            </li>
+                            <li>
+                                <span class="action-icon">💡</span>
+                                Good street lighting to ensure safety and visibility for pedestrians after dark
+                            </li>
+                            <li>
+                                <span class="action-icon">🏪</span>
+                                Mix of shops, cafes, schools, and services within easy walking distance of homes
+                            </li>
+                            <li>
+                                <span class="action-icon">🪑</span>
+                                Public seating so elderly and disabled people can walk further comfortably
+                            </li>
+                        </ul>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 5: Rail -->
+                    <section class="content-section" id="rail"
+                             aria-labelledby="rail-heading">
+
+                        <h2 id="rail-heading">🚆 Rail &amp; Metro Systems</h2>
+
+                        <p>Electric rail and metro systems are among the most efficient forms of mass transit available. They can move thousands of people per hour with very low emissions per passenger, far outperforming road-based transport. High-quality rail networks are a defining feature of the world's most liveable and sustainable cities.</p>
+
+                        <img src="images/train.avif"
+                             alt="A modern electric metro train arriving at a city station"
+                             class="section-img">
+                        <p class="img-caption">Figure 5 — Modern electric metro train serving a sustainable city</p>
+
+                        <h3>Electric Rail and Climate Goals</h3>
+                        <p>As electricity grids become cleaner through renewable energy, electric trains become even more sustainable over time. Unlike petrol or diesel vehicles, trains powered by renewable electricity produce near-zero operational emissions. Investing in rail infrastructure today delivers environmental benefits for decades into the future.</p>
+
+                        <div class="highlight-box">
+                            <p>"Rail is the most energy-efficient form of motorised transport. A fully loaded electric train uses 6 times less energy than the equivalent car journeys."</p>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <span class="info-icon">⚡</span>
+                                <h4>Energy Efficient</h4>
+                                <p>Electric trains use up to 10 times less energy per passenger kilometre than cars.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">🔢</span>
+                                <h4>High Capacity</h4>
+                                <p>A single metro train can carry over 1,000 passengers, equivalent to hundreds of cars.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">⏱️</span>
+                                <h4>Reliable Timing</h4>
+                                <p>Rail systems run on fixed schedules, making journey planning predictable and stress-free.</p>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-icon">🌍</span>
+                                <h4>Climate Action</h4>
+                                <p>Shifting passengers from road to rail could cut transport emissions by up to 75%.</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 6: Benefits -->
+                    <section class="content-section" id="benefits"
+                             aria-labelledby="benefits-heading">
+
+                        <h2 id="benefits-heading">✅ Benefits of Sustainable Transport</h2>
+
+                        <p>Investing in sustainable transport systems delivers wide-ranging benefits that go far beyond simply getting from A to B. The positive effects touch every aspect of city life — from the environment and public health to the economy and social equality.</p>
+
+                        <h3>Environmental Benefits</h3>
+                        <p>Transport accounts for approximately 23% of all energy-related CO₂ emissions globally. Switching from private cars to public transport, cycling, and walking dramatically reduces these emissions. Cleaner transport also means less air pollution — a major public health benefit, as air pollution causes an estimated 7 million premature deaths worldwide each year.</p>
+
+                        <h3>Economic Benefits</h3>
+                        <p>Efficient transport networks boost economic productivity by reducing commute times, improving access to jobs, and lowering the cost of moving goods. Cities with well-connected transport systems attract more business investment and support local economies. Studies show that every £1 invested in public transport generates up to £5 in wider economic benefits.</p>
+
+                        <h3>Social Benefits</h3>
+                        <p>Affordable and accessible transport breaks down social barriers. When everyone — regardless of income, age, or disability — can move freely around the city, communities become more connected, opportunities become more equally distributed, and quality of life improves for all. Sustainable transport is a social justice issue as much as an environmental one.</p>
+
+                        <div class="highlight-box">
+                            <p>"Sustainable transport is not just about moving people — it is about connecting communities, creating opportunity, and protecting the planet for future generations."</p>
+                        </div>
+
+                    </section>
+
+                    <hr class="section-divider">
+
+                    <!-- SECTION 7: Take Action -->
+                    <section class="content-section" id="actions"
+                             aria-labelledby="actions-heading">
+
+                        <h2 id="actions-heading">🙋 Take Action</h2>
+
+                        <p>You do not need to be a city planner to make a difference. As a student and citizen, there are many practical steps you can take right now to support sustainable transport in your community and contribute to SDG 11.</p>
+
+                        <ul class="action-list" aria-label="Actions for sustainable transport">
+                            <li>
+                                <span class="action-icon">🚌</span>
+                                <strong>Use public transport</strong> — Choose the bus or metro instead of a private car for your daily journeys to university.
+                            </li>
+                            <li>
+                                <span class="action-icon">🚲</span>
+                                <strong>Cycle or walk short distances</strong> — For journeys under 2km, cycling or walking is often faster and produces zero emissions.
+                            </li>
+                            <li>
+                                <span class="action-icon">📢</span>
+                                <strong>Advocate for better infrastructure</strong> — Write to your local council and support campaigns for safer cycling lanes and more frequent buses.
+                            </li>
+                            <li>
+                                <span class="action-icon">🤝</span>
+                                <strong>Car share when necessary</strong> — Sharing car journeys with others halves the emissions and cost per person.
+                            </li>
+                            <li>
+                                <span class="action-icon">📱</span>
+                                <strong>Use transport planning apps</strong> — Apps like Citymapper help you find the most sustainable route for every journey.
+                            </li>
+                            <li>
+                                <span class="action-icon">🌱</span>
+                                <strong>Spread awareness</strong> — Share what you know about sustainable transport with friends and on social media.
+                            </li>
+                            <li>
+                                <span class="action-icon">🗳️</span>
+                                <strong>Vote for sustainable policies</strong> — Support politicians that prioritise investment in public transport and cycling infrastructure.
+                            </li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            <p>"Every journey choice matters. When millions of individuals make sustainable transport decisions daily, the collective impact on our cities is transformative."</p>
+                        </div>
+
+                        <h3>Get Involved with CitiSphere</h3>
+                        <p>Visit our <a href="feedback.html">Feedback &amp; Programmes page</a> to explore transport initiatives and share your experiences with the CitiSphere community.</p>
+
+                    </section>
+
+                </div><!-- /content-main -->
+            </div><!-- /content-wrapper -->
+
+        </main>
+
+        <!-- GO TO TOP BUTTON -->
+        <a href="#top" class="go-top" aria-label="Go back to top of page" title="Go to top">↑</a>
+
+        <!-- =============================================
+             FOOTER — Student 3 links
+             ============================================= -->
+        <footer>
+            <div class="footer-inner">
+                <div>
+                    <div class="brand">CitiSphere - SDG 11</div>
+                    <p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">
+                        Sakuni w2181724; Content Page — Sustainable Transport
+                    </p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="home.html">Home</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="ais.html">Simulator</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="team.html">Team</a>
+                </nav>
+                <div class="footer-meta">
+                    <a href="pageEditor_ST3.html">📄 Page Editor</a>
+                    <a href="validation_ST3.html">✅ Validation</a>
+                    <a href="pageEditor_ST3.html#content" class="small">♿ Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 CitiSphere . IIT . COSC011W</div>
+        </footer>
+
+    </body>
+</html>

@@ -4,10 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>CitiSphere</title>
-        <link rel="icon" type="image/x-icon" href="../Web Dev CW/images/favicon.ico">
-        <link rel="stylesheet" href="css/global.css">
+        <link rel="icon" type="image/x-icon" href="../Oasis/images/favicon.ico">
+        <link rel="stylesheet" href="css/Style.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:wght@300;400;700&display=swap">
         <style>
+            /* ================================================
+           GALLERY PAGE — Embedded CSS
+           Student 1 | gallery.html
+           ================================================ */
             :root{
             /*--- color palette ---*/
                 --c-bg: #f5f5f5;
@@ -263,8 +267,7 @@
                     <ul>
                         <li><a href="home.html">Home</a></li>
                         <li><a href="gallery.html" class="active">Gallery</a></li>
-                        <li><a href="about us.html">About Us</a></li>
-                        <li><a href="Quiz.html">Quiz</a></li>
+                        <li><a href="ais.html">Simulator</a></li>
                         <li><a href="feedback.html">Feedback</a></li>
                         <li><a href="team.html">Team</a></li>
 
@@ -282,17 +285,17 @@
             <div class="gallery-grid" id="gGrid" role="list" aria-label="Sustainable Cities action gallery"></div>   
         </main>
         <!-- Model -->
-        <div class="model-bg" id="model-bg" role="dialog" aria-model="true" aria-labelledby="modelTitle">
+        <div class="model-bg" id="model-bg" role="dialog" aria-modal="true" aria-labelledby="modelTitle">
             <div class="model-box" id="model-box">
                 <button class="model-close" id="model-close" aria-label="close">✕</button>
-                <img id="modelImg" src="" alt="">
+                <img id="modelImg" src="placeholdwer.jpg" alt=" ">
                 <div class="model-body">
                     <span class="model-cat" id="model-cat"></span>
-                    <h2 id="modelTitle"></h2>
+                    <h2 id="modelTitle">.</h2>
                     <p id="model-desc"></p>
                     <p id="model-src"></p>
-                    <div class="custom-panel" aria-label="customise extended view">
-                        <h4>Customise This View</h4>
+                    <div class="custom-panel" role="region" aria-label="customise extended view">
+                        <h3>Customise This View</h3>
                         <div class="ctrl-row">
                             <span class="ctrl-lbl">Text</span>
                             <button class="cb sel" data-c="#1a2e1e">Forest</button>
@@ -314,19 +317,18 @@
 
         <footer>
             <div class="footer-inner">
-                <div><div class="brand"> CitiSphere - SDG 11</div><p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Student 1 remplate; Home Page</p></div>
+                <div><div class="brand"> CitiSphere - SDG 11</div><p style="font-size: .8rem; color: #5a7060; margin-top: .2rem;">Bosilu w2181721; Gallery Page</p></div>
                 <nav class="footer-nav" aria-label="Footer navigation">
                     <a href="home.html">home</a>
                     <a href="gallery.html">Gallery</a>
-                    <a href="about us.html">About Us</a>
-                    <a href="Quiz.html">Quiz</a>
+                    <a href="ais.html">Simulator</a>
                     <a href="feedback.html">Feedback</a>
                     <a href="team.html">Team</a>
                 </nav>
                 <div class="footer-meta">
                     <a href="pageEditor_ST1.html">📄 Page Editor</a>
                     <a href="validation_ST1.html">✅ Validation</a>
-                    <a href="#" class="small">♿ Accessibility</a>
+                    <a href="pageEditor_ST1.html#gallery" class="small">♿ Accessibility</a>
                 </div>
             </div>
             <div class="footer-bottom"> © 2026 CitiSphere . IIT . COSC011W </div>
@@ -336,37 +338,37 @@
             //--- Gallery Data ------------------------------------------
             const items = [
                 { cat: "Technology & Innovation", title: "Smart Cities Revolution", 
-                    src: "../Web Dev CW/images/gallery/gal1.jpeg", 
+                    src: "../Oasis/images/gallery/gal1.jpeg", 
                     alt: "Singapore Smart Nation (2023)", 
                     desc: "Smart city technologies are revolutionizing urban management through interconnected systems that collect and analyze real-time data. Singapore's Smart Nation initiative integrates sensors across the city to monitor everything from traffic flow to air quality, enabling predictive maintenance and resource optimization. The city-state has reduced traffic congestion by 15% through intelligent traffic management and cut energy consumption in public housing by 20% using smart meters and automated systems.",
                     src2: "Data: Singapore Smart Nation Initiative (2023)." },
                 { cat: "Transportation", title: "Transportation", 
-                    src: "../Web Dev CW/images/gallery/gal2.jpg", 
+                    src: "../Oasis/images/gallery/gal2.jpeg", 
                     alt: "Public Transit Networks", 
                     desc: "Public transportation is the foundation of sustainable urban mobility, offering an efficient, equitable alternative to private vehicles. Curitiba, Brazil pioneered the Bus Rapid Transit (BRT) system in the 1970s, now serving 2.3 million daily passengers at costs 90% lower than metro systems. The city's integrated transport network carries 75% of commuters, reducing car use and cutting emissions by approximately 27 million tons annually.",
                     src2: "ITDP Global BRT Database (2023)" },
                 { cat: "Environment", title: "Environment",
-                    src: "../Web Dev CW/images/gallery/gal3.jpg",
+                    src: "../Oasis/images/gallery/gal3.jpeg",
                     desc: "Urban green spaces are critical infrastructure for livable, sustainable cities. Singapore's Gardens by the Bay exemplifies innovative urban greening—the 101-hectare development features vertical gardens, rainwater harvesting, and solar-powered 'supertrees' that reduce ambient temperatures by 3-5°C in surrounding areas. The city-state maintains green cover on 47% of its land area despite high population density, contributing to better air quality and resident wellbeing.",
                     src2: "Singapore National Parks Board (2023)." },
                 { cat: "Inclusive Communities", title: "Affordable Housing Solutions",
-                    src: "../Web Dev CW/images/gallery/gal4.jpg",
+                    src: "../Oasis/images/gallery/gal4.jpeg",
                     desc: "Housing affordability is fundamental to inclusive cities. Globally, 1.6 billion people lack adequate housing, with urban housing costs consuming over 50% of income for low-wage workers in major cities. Vienna's social housing model, developed over a century, houses 60% of residents in quality, below-market housing through public investment and limited-profit cooperatives. Rents average €7 per square meter monthly—less than half market rates—preventing gentrification while maintaining socioeconomic diversity.", 
                     src2: "UN-Habitat World Cities Report (2022)." },
                 { cat: "Future-Proofing Cities", title: "Climate Resilience Planning",
-                    src: "../Web Dev CW/images/gallery/gal5.jpg",
+                    src: "../Oasis/images/gallery/gal5.jpeg",
                     desc: "Climate change intensifies urban hazards including flooding, heat waves, storms, and droughts. Rotterdam, Netherlands faces existential flood risk as 90% of the city sits below sea level. Their 'Room for the River' program created water plazas—public spaces that store stormwater during floods and provide recreation when dry. The Benthemplein water plaza holds 1.7 million liters while serving as a basketball court and event space, demonstrating dual-use climate infrastructure.",
                     src2: "City of Rotterdam Climate Adaptation Strategy (2023)." },
                 { cat: "Zero Waste Cities", title: "Circular Economy Districts",
-                    src: "../Web Dev CW/images/gallery/gal6.jpg",
+                    src: "../Oasis/images/gallery/gal6.jpeg",
                     desc: "Circular economy principles redesign urban systems to eliminate waste, keeping materials and products in use through repair, reuse, and recycling. Amsterdam's Buiksloterham neighborhood is a living laboratory for circular urbanism—buildings use recycled materials, residents share tools through lending libraries, repair cafes fix electronics and clothing, and 65% of materials stay in productive use rather than going to landfills.",
                     src2: "Ellen MacArthur Foundation - Circular Cities (2023)." },
                 { cat: "Walkable Communities", title: "Pedestrian-Friendly Cities",
-                    src: "../Web Dev CW/images/gallery/gal7.jpg",
+                    src: "../Oasis/images/gallery/gal7.jpeg",
                     desc: "Pedestrian-friendly urban design prioritizes walking as a primary mode of transport, creating healthier and more socially connected communities. Barcelona's 'superblocks' program transforms nine-block areas into car-free zones, reducing traffic by 58% and increasing pedestrian space by 300%. These interventions cut air pollution by 25% while creating vibrant public spaces for markets, play areas, and community events.",
                     src2: "Barcelona Superblocks Program (2023)." },
                 { cat: "Urban Water Justice", title: " Equitable Access to Water",
-                    src: "../Web Dev CW/images/gallery/gal8.jpg",
+                    src: "../Oasis/images/gallery/gal8.jpeg",
                     desc: "Access to safe water and sanitation remains a critical urban challenge, with 785 million people globally lacking basic drinking water services. In rapidly growing cities, informal settlements often have no water connections, forcing residents to buy water from vendors at prices 10-50 times higher than piped supply. Nairobi's Kibera, Africa's largest slum, has just 10 public toilets for 100,000 residents, creating severe health and dignity crises.",
                     src2: "UN-Water Global Report (2023)." }
             ];
